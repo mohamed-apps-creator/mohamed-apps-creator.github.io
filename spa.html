@@ -1,0 +1,981 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معهد سكينة للاستشفاء والمساج</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+                colors: {
+                    emeraldSpa: {50:'#eef7f4',100:'#d5ebe4',600:'#166050',700:'#124e41',800:'#0f3d33',900:'#0a2b24',950:'#051a15'},
+                    goldSpa: {50:'#fbf7ee',100:'#f4e9d0',300:'#e2c588',400:'#d5b26a',500:'#c8a15a',600:'#a8833e'},
+                    creamSpa: '#f8f5ef'
+                }
+            }
+        }
+    }
+</script>
+<style>
+    body { font-family: 'Cairo', sans-serif; background-color: #f8f5ef; color: #1c1917; -webkit-tap-highlight-color: transparent; }
+    ::-webkit-scrollbar { height: 6px; width: 6px; }
+    ::-webkit-scrollbar-track { background: #efe9de; }
+    ::-webkit-scrollbar-thumb { background: #c8a15a; border-radius: 9999px; }
+    .tab-active { background: linear-gradient(135deg,#0f3d33 0%,#166050 100%); color:#fff; box-shadow: 0 8px 18px -6px rgba(15,61,51,.45); border-color:#0f3d33; position:relative; }
+    .tab-active::after { content:""; position:absolute; left:14px; right:14px; bottom:-7px; height:3px; border-radius:3px; background:#c8a15a; }
+    nav::-webkit-scrollbar { height: 0; }
+    .tab-inactive { background-color:#fff; color:#57534e; border:1px solid #e7e2d8; }
+    .tab-inactive:hover { background-color:#fbf7ee; color:#0f3d33; border-color:#d5b26a; }
+    .fade-in { animation: fadeIn .25s cubic-bezier(.16,1,.3,1); }
+    @keyframes fadeIn { 0%{opacity:0;transform:translateY(6px)} 100%{opacity:1;transform:translateY(0)} }
+    .star-btn { transition: transform .15s, color .15s; }
+    .star-btn:hover { transform: scale(1.2); }
+    .slot { transition: all .15s; }
+    .slot.on { background:#0f3d33; color:#fff; border-color:#0f3d33; box-shadow:0 6px 14px -6px rgba(15,61,51,.6); }
+    .slot.off { background:#f3f1ec; color:#b8b2a6; border-color:#e7e2d8; cursor:not-allowed; text-decoration: line-through; }
+    .chip { transition: all .15s; }
+    .chip.on { background:#0f3d33; color:#fff; border-color:#0f3d33; }
+    .chip.on span { color:#fff; }
+    .chip.on span.text-stone-400 { color:#cfe8e0; }
+    .wa-bg { background-color:#efeae2; background-image: radial-gradient(rgba(15,61,51,.05) 1px, transparent 1px); background-size:16px 16px; }
+</style>
+</head>
+<script>window.addEventListener("error",function(e){document.title="ERR "+e.message;});</script>
+<body class="min-h-screen flex flex-col">
+<header class="sticky top-0 z-40 bg-emeraldSpa-800/95 backdrop-blur-md text-white shadow-lg border-b border-goldSpa-500/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-goldSpa-300 via-goldSpa-400 to-goldSpa-600 flex items-center justify-center shadow-lg shrink-0 ring-2 ring-goldSpa-400/30">
+                <svg class="w-6 h-6 text-emeraldSpa-950" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c0-5 0-8 0-11"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 10c0-3.3 2.2-6 5.5-6 0 3.6-2.2 6-5.5 6z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14c0-2.6-1.9-4.6-4.6-4.6 0 2.9 1.9 4.6 4.6 4.6z"></path>
+                </svg>
+            </div>
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <h1 class="text-lg sm:text-xl font-black tracking-tight text-white">سكينة</h1>
+                    <span class="text-[10px] sm:text-xs font-bold bg-goldSpa-500/20 text-goldSpa-300 border border-goldSpa-400/40 px-2.5 py-0.5 rounded-full">نموذج تجريبي</span>
+                </div>
+                <p class="text-[11px] text-emerald-100/80 hidden sm:block">معهد سكينة للاستشفاء والمساج: الحجز، الخدمات والأسعار، الأخصائيون، آراء العملاء، والتواصل</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2.5 sm:gap-3">
+            <div class="hidden md:flex items-center gap-2 text-xs bg-emeraldSpa-950/50 border border-emeraldSpa-600/50 px-3.5 py-2 rounded-xl text-emerald-50">
+                <svg class="w-4 h-4 text-goldSpa-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                <span class="font-semibold" id="hdr-date">الخميس، ١٧ ديسمبر ٢٠٢٦</span>
+            </div>
+            <button type="button" onclick="switchTab('book')" class="bg-gradient-to-l from-goldSpa-400 to-goldSpa-500 hover:from-goldSpa-300 hover:to-goldSpa-400 text-emeraldSpa-950 font-extrabold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
+                <span>+ حجز جديد</span>
+            </button>
+        </div>
+    </div>
+</header>
+<div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-4">
+    <div class="bg-gradient-to-l from-emeraldSpa-800 to-emeraldSpa-700 text-white rounded-xl sm:rounded-2xl px-3 sm:px-6 py-2 sm:py-3.5 shadow-md border border-goldSpa-500/40 flex items-center justify-between gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div class="hidden sm:flex w-9 h-9 rounded-xl bg-goldSpa-500/20 border border-goldSpa-400/50 items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-goldSpa-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <div class="min-w-0">
+                <p class="font-extrabold text-[11px] sm:text-base truncate">خصم ٢٥٪ على أول زيارة — ساري طول ديسمبر</p>
+                <p class="hidden sm:block text-xs text-emerald-100/80">جلسة تعريفية مجانية ١٠ دقايق قبل أي حجز.</p>
+            </div>
+        </div>
+        <a id="wa-banner" href="#" target="_blank" rel="noopener" class="shrink-0 bg-[#1f7a4d] hover:bg-[#186040] text-white font-extrabold text-[10px] sm:text-sm px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded-lg sm:rounded-xl shadow-md transition flex items-center gap-1.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9-2.7-1.2-4.4-4-4.5-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.2.1.4.1.6-.1l.9-1c.2-.2.3-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+            <span class="hidden sm:inline">كلّمنا على واتساب</span><span class="sm:hidden">واتساب</span>
+        </a>
+    </div>
+</div>
+<main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5 flex-1">
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="ملخص سريع">
+        <div class="bg-white rounded-2xl p-3 sm:p-6 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition flex items-start justify-between gap-2">
+            <div class="space-y-1">
+                <p class="text-[11px] sm:text-xs font-bold text-stone-500">حجوزات اليوم</p>
+                <p class="text-lg sm:text-3xl font-black text-emeraldSpa-800 tracking-tight whitespace-nowrap" id="kpi-bookings">٠</p>
+                <span class="inline-flex items-center text-[10px] sm:text-[11px] font-bold text-emeraldSpa-700 bg-emeraldSpa-50 px-2 py-0.5 rounded-full" id="kpi-bookings-sub">مفيش حجوزات لسه</span>
+            </div>
+            <div class="hidden sm:flex w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-emeraldSpa-50 text-emeraldSpa-700 items-center justify-center shrink-0">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            </div>
+        </div>
+        <div class="bg-white rounded-2xl p-3 sm:p-6 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition flex items-start justify-between gap-2">
+            <div class="space-y-1">
+                <p class="text-[11px] sm:text-xs font-bold text-stone-500">الإيراد المتوقع</p>
+                <p class="text-lg sm:text-3xl font-black text-emeraldSpa-800 tracking-tight whitespace-nowrap" id="kpi-revenue">٠ ج</p>
+                <span class="inline-flex items-center text-[10px] sm:text-[11px] font-bold text-goldSpa-600 bg-goldSpa-50 px-2 py-0.5 rounded-full">من الحجوزات المؤكدة</span>
+            </div>
+            <div class="hidden sm:flex w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-goldSpa-50 text-goldSpa-600 items-center justify-center shrink-0">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.66 0-3 .9-3 2s1.34 2 3 2 3 .9 3 2-1.34 2-3 2m0-8V6m0 12v-2m9-4a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+        </div>
+        <div class="bg-white rounded-2xl p-3 sm:p-6 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition flex items-start justify-between gap-2">
+            <div class="space-y-1">
+                <p class="text-[11px] sm:text-xs font-bold text-stone-500">تقييم العملاء</p>
+                <p class="text-lg sm:text-3xl font-black text-emeraldSpa-800 tracking-tight whitespace-nowrap" id="kpi-rating">٤٫٨</p>
+                <span class="inline-flex items-center text-[10px] sm:text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full" id="kpi-rating-sub">من ٥ — ٥ آراء</span>
+            </div>
+            <div class="hidden sm:flex w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-amber-50 text-amber-600 items-center justify-center shrink-0">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+            </div>
+        </div>
+        <div class="bg-white rounded-2xl p-3 sm:p-6 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition flex items-start justify-between gap-2">
+            <div class="space-y-1">
+                <p class="text-[11px] sm:text-xs font-bold text-stone-500">أخصائيين متاحين</p>
+                <p class="text-lg sm:text-3xl font-black text-emeraldSpa-800 tracking-tight whitespace-nowrap" id="kpi-staff">٦</p>
+                <span class="inline-flex items-center text-[10px] sm:text-[11px] font-bold text-emeraldSpa-700 bg-emeraldSpa-50 px-2 py-0.5 rounded-full">٩ ص – ١١ م طول الأسبوع</span>
+            </div>
+            <div class="hidden sm:flex w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-emeraldSpa-50 text-emeraldSpa-700 items-center justify-center shrink-0">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m5-2.13a4 4 0 100-8 4 4 0 000 8z"></path></svg>
+            </div>
+        </div>
+    </section>
+
+    <nav class="flex overflow-x-auto gap-2 bg-white/80 p-2 rounded-2xl border border-[#e7e2d8] shadow-sm" style="scroll-padding-inline:10px;" role="tablist">
+        <button type="button" data-tab="book" onclick="switchTab('book')" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer tab-active border"><span class="inline-flex text-current"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg></span><span>حجز موعد</span></button>
+        <button type="button" data-tab="services" onclick="switchTab('services')" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer tab-inactive border"><span class="inline-flex text-current"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-11M12 10c0-3.3 2.2-6 5.5-6 0 3.6-2.2 6-5.5 6zM12 14c0-2.6-1.9-4.6-4.6-4.6 0 2.9 1.9 4.6 4.6 4.6z"></path></svg></span><span>الخدمات والأسعار</span></button>
+        <button type="button" data-tab="team" onclick="switchTab('team')" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer tab-inactive border"><span class="inline-flex text-current"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m5-2.13a4 4 0 100-8 4 4 0 000 8z"></path></svg></span><span>فريق الأخصائيين</span></button>
+        <button type="button" data-tab="reviews" onclick="switchTab('reviews')" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer tab-inactive border"><span class="inline-flex text-current"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.05 3.7l1.9 3.85 4.25.62-3.08 3 .73 4.23-3.8-2-3.8 2 .73-4.23-3.08-3 4.25-.62 1.9-3.85z"></path></svg></span><span>آراء العملاء</span></button>
+        <button type="button" data-tab="contact" onclick="switchTab('contact')" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer tab-inactive border"><span class="inline-flex text-current"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.66 16.66L13.41 20.9a2 2 0 01-2.83 0l-4.24-4.24a8 8 0 1111.32 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg></span><span>التواصل والمواعيد</span></button>
+    </nav>
+    <section id="tab-book" class="tab-panel fade-in space-y-4">
+        <div class="grid lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-[#e7e2d8] overflow-hidden">
+                <div class="px-5 py-4 border-b border-stone-100 bg-gradient-to-l from-goldSpa-50/60 to-white">
+                    <h2 class="text-base sm:text-lg font-extrabold text-emeraldSpa-800 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-goldSpa-500"></span>احجز موعدك في دقيقة</h2>
+                    <p class="text-xs text-stone-500 mt-0.5">اختار الخدمة والمدة واليوم والساعة — السعر بيتحدّث لوحده بالجنيه أو بالدولار.</p>
+                </div>
+                <div class="p-4 sm:p-5 space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="mh-lbl" for="bk-name">اسم العميل</label>
+                            <input id="bk-name" class="mh-in" type="text" placeholder="مثال: أحمد سيد" autocomplete="off">
+                        </div>
+                        <div>
+                            <label class="mh-lbl" for="bk-phone">رقم الموبايل</label>
+                            <input id="bk-phone" class="mh-in" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="mh-lbl" for="bk-service">الخدمة</label>
+                            <select id="bk-service" class="mh-in" onchange="onServiceChange()"></select>
+                        </div>
+                        <div>
+                            <label class="mh-lbl" for="bk-staff">الأخصائي</label>
+                            <select id="bk-staff" class="mh-in"></select>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="mh-lbl">المدة</span>
+                        <div id="bk-durations" class="flex flex-wrap gap-2"></div>
+                    </div>
+                    <div>
+                        <span class="mh-lbl">اليوم</span>
+                        <div id="bk-days" class="flex gap-2 overflow-x-auto pb-1"></div>
+                    </div>
+                    <div>
+                        <span class="mh-lbl">الساعة <span class="font-normal text-stone-400">(المواعيد المشطوبة محجوزة)</span></span>
+                        <div id="bk-slots" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
+                    </div>
+                    <div>
+                        <label class="mh-lbl" for="bk-note">ملاحظات (اختياري)</label>
+                        <textarea id="bk-note" class="mh-in" rows="2" placeholder="مثال: ضغط خفيف على الكتف، أو عايز أخصائية"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <div class="bg-emeraldSpa-800 text-white rounded-2xl shadow-sm border border-goldSpa-500/40 p-5 space-y-3">
+                    <p class="text-xs font-bold text-goldSpa-300">ملخص الحجز</p>
+                    <div id="bk-summary" class="space-y-2 text-sm"></div>
+                    <div class="border-t border-white/15 pt-3 flex items-end justify-between gap-2">
+                        <span class="text-xs font-bold text-emerald-100/80">الإجمالي</span>
+                        <span class="text-2xl font-black text-goldSpa-300" id="bk-total">٠ ج</span>
+                    </div>
+                    <button type="button" onclick="confirmBooking()" class="w-full bg-gradient-to-l from-goldSpa-400 to-goldSpa-500 hover:from-goldSpa-300 hover:to-goldSpa-400 text-emeraldSpa-950 font-extrabold text-sm px-4 py-3 rounded-xl shadow-md transition cursor-pointer">تأكيد الحجز</button>
+                    <p class="text-[10px] text-emerald-100/70 leading-relaxed">الحجز مبدئي لحد ما يتأكد على واتساب. الإلغاء مجاني قبل الموعد بـ٦ ساعات.</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-[#e7e2d8] p-5">
+                    <p class="text-xs font-bold text-stone-500 mb-2">نصيحة سريعة</p>
+                    <p class="text-sm font-semibold text-stone-700 leading-relaxed">أول زيارة؟ ابدأ بمساج استرخائي ٦٠ دقيقة — أسهل تجربة وأقل ضغط على العضلات.</p>
+                    <button type="button" onclick="quickPick('relax60')" class="mt-3 text-xs font-extrabold text-emeraldSpa-800 underline decoration-goldSpa-400 decoration-2 underline-offset-4 cursor-pointer">املأ الحجز بيه</button>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-[#e7e2d8] overflow-hidden">
+            <div class="px-5 py-4 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-l from-goldSpa-50/60 to-white">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-emeraldSpa-800 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-goldSpa-500"></span>حجوزات المعهد</h2>
+                    <p class="text-xs text-stone-500 mt-0.5">كل حجز بيظهر هنا فوراً. تقدر تأكّده أو تلغيه أو تحذفه، والسعر يتحدّث في الملخص فوق.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="seedDemo()" class="bg-creamSpa hover:bg-stone-100 text-stone-700 border border-[#e7e2d8] font-bold text-xs px-3 py-2 rounded-xl transition cursor-pointer">حجوزات تجريبية</button>
+                    <button type="button" onclick="switchTab('book');focusBooking()" class="bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer shadow-sm">+ حجز جديد</button>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-right">
+                    <thead class="bg-creamSpa text-stone-600 text-xs font-extrabold border-b border-[#e7e2d8]">
+                        <tr>
+                            <th class="px-4 py-3.5">العميل</th>
+                            <th class="px-4 py-3.5">الخدمة</th>
+                            <th class="px-4 py-3.5">المدة</th>
+                            <th class="px-4 py-3.5">الموعد</th>
+                            <th class="px-4 py-3.5">الأخصائي</th>
+                            <th class="px-4 py-3.5">السعر</th>
+                            <th class="px-4 py-3.5">الحالة</th>
+                            <th class="px-4 py-3.5">إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bk-rows"></tbody>
+                </table>
+            </div>
+            <div id="bk-empty" class="p-8 text-center">
+                <p class="text-sm font-bold text-stone-500">مفيش حجوزات لسه.</p>
+                <p class="text-xs text-stone-400 mt-1">املأ الفورم فوق، أو اضغط «حجوزات تجريبية» تشوف الشكل.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tab-services" class="tab-panel fade-in space-y-4 hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-[#e7e2d8] overflow-hidden">
+            <div class="px-5 py-4 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-l from-goldSpa-50/60 to-white">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-emeraldSpa-800 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-goldSpa-500"></span>الخدمات وقائمة الأسعار</h2>
+                    <p class="text-xs text-stone-500 mt-0.5">جنيه مصري للسوق المصري، ودولار للخليج. السعر المعروض للجلسة كاملة بالمدة المكتوبة.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="flex bg-creamSpa border border-[#e7e2d8] rounded-xl p-1 text-xs font-extrabold">
+                        <button type="button" id="cur-egp" onclick="setCurrency('EGP')" class="px-3 py-1.5 rounded-lg bg-emeraldSpa-800 text-white transition cursor-pointer">جنيه</button>
+                        <button type="button" id="cur-usd" onclick="setCurrency('USD')" class="px-3 py-1.5 rounded-lg text-stone-600 transition cursor-pointer">دولار</button>
+                    </div>
+                    <button type="button" onclick="serviceForm(null)" class="bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer shadow-sm">+ خدمة</button>
+                </div>
+            </div>
+            <div class="p-4 sm:p-5 grid sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4" id="svc-grid"></div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-[#e7e2d8] p-5">
+            <h3 class="text-sm font-extrabold text-emeraldSpa-800 mb-3">الباكدجات</h3>
+            <div class="grid sm:grid-cols-3 gap-3" id="pkg-grid"></div>
+        </div>
+    </section>
+
+    <section id="tab-team" class="tab-panel fade-in space-y-4 hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-[#e7e2d8] overflow-hidden">
+            <div class="px-5 py-4 border-b border-stone-100 bg-gradient-to-l from-goldSpa-50/60 to-white">
+                <h2 class="text-base sm:text-lg font-extrabold text-emeraldSpa-800 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-goldSpa-500"></span>فريق الأخصائيين والمدربين</h2>
+                <p class="text-xs text-stone-500 mt-0.5">كل أخصائي له تخصص وله تقييم من العملاء. اضغط «احجز مع» يفتح الفورم جاهز.</p>
+            </div>
+            <div class="p-4 sm:p-5 grid sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4" id="team-grid"></div>
+        </div>
+    </section>
+
+    <section id="tab-reviews" class="tab-panel fade-in space-y-4 hidden">
+        <div class="grid lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-[#e7e2d8] overflow-hidden">
+                <div class="px-5 py-4 border-b border-stone-100 bg-gradient-to-l from-goldSpa-50/60 to-white flex items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-extrabold text-emeraldSpa-800 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-goldSpa-500"></span>آراء العملاء</h2>
+                        <p class="text-xs text-stone-500 mt-0.5">آراء حقيقية من دفتر المعهد — ولو حابب تضيف رأيك اكتبه في الفورم.</p>
+                    </div>
+                    <div class="text-left shrink-0">
+                        <p class="text-2xl font-black text-emeraldSpa-800" id="rev-avg">٤٫٨</p>
+                        <div class="text-amber-500 text-sm" id="rev-stars">★★★★★</div>
+                    </div>
+                </div>
+                <div class="p-4 sm:p-5 space-y-3" id="rev-list"></div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-[#e7e2d8] p-5 space-y-3">
+                <h3 class="text-sm font-extrabold text-emeraldSpa-800">أضف رأيك</h3>
+                <div>
+                    <label class="mh-lbl" for="rv-name">اسمك</label>
+                    <input id="rv-name" class="mh-in" type="text" placeholder="اسمك أو أول حرف" autocomplete="off">
+                </div>
+                <div>
+                    <span class="mh-lbl">التقييم</span>
+                    <div id="rv-stars-pick" class="flex items-center gap-1 text-2xl"></div>
+                </div>
+                <div>
+                    <label class="mh-lbl" for="rv-text">رأيك</label>
+                    <textarea id="rv-text" class="mh-in" rows="3" placeholder="الخدمة كانت إزاي؟"></textarea>
+                </div>
+                <button type="button" onclick="addReview()" class="w-full bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">إرسال الرأي</button>
+                <p class="text-[10px] text-stone-400 leading-relaxed">الرأي بيظهر في الصفحة على طول — ده نموذج تجريبي.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tab-contact" class="tab-panel fade-in space-y-4 hidden">
+        <div class="grid lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-[#e7e2d8] overflow-hidden">
+                <div class="px-5 py-4 border-b border-stone-100 bg-gradient-to-l from-goldSpa-50/60 to-white">
+                    <h2 class="text-base sm:text-lg font-extrabold text-emeraldSpa-800 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-goldSpa-500"></span>التواصل والمواعيد</h2>
+                    <p class="text-xs text-stone-500 mt-0.5">معهد سكينة للاستشفاء والمساج — فرع واحد في القاهرة الجديدة.</p>
+                </div>
+                <div class="p-4 sm:p-5 grid sm:grid-cols-2 gap-3">
+                    <div class="bg-creamSpa rounded-xl p-4 border border-[#e7e2d8]">
+                        <p class="text-[11px] font-bold text-stone-500">واتساب الحجز</p>
+                        <p class="text-lg font-black text-emeraldSpa-800 mt-1" id="ct-phone" dir="ltr">0100 000 0000</p>
+                        <p class="text-[10px] text-stone-400 mt-0.5">رقم تجريبي للنموذج</p>
+                        <div class="flex gap-2 mt-3">
+                            <button type="button" onclick="waOpen('عايز أحجز موعد في معهد سكينة')" class="flex-1 bg-[#1f7a4d] hover:bg-[#186040] text-white font-extrabold text-xs px-3 py-2 rounded-lg transition cursor-pointer">فتح واتساب</button>
+                            <button type="button" onclick="copyPhone()" class="bg-white hover:bg-stone-50 text-stone-700 border border-[#e7e2d8] font-bold text-xs px-3 py-2 rounded-lg transition cursor-pointer">نسخ</button>
+                        </div>
+                    </div>
+                    <div class="bg-creamSpa rounded-xl p-4 border border-[#e7e2d8]">
+                        <p class="text-[11px] font-bold text-stone-500">مواعيد العمل</p>
+                        <p class="text-sm font-extrabold text-emeraldSpa-800 mt-1">السبت – الخميس: ٩ ص – ١١ م</p>
+                        <p class="text-sm font-extrabold text-emeraldSpa-800">الجمعة: ٢ م – ١١ م</p>
+                        <p class="text-[11px] text-stone-500 mt-2">آخر حجز ساعة ١٠ مساءً.</p>
+                    </div>
+                    <div class="bg-creamSpa rounded-xl p-4 border border-[#e7e2d8] sm:col-span-2">
+                        <p class="text-[11px] font-bold text-stone-500">العنوان</p>
+                        <p class="text-sm font-extrabold text-emeraldSpa-800 mt-1">٢٧ شارع التسعين الشمالي، التجمع الخامس، القاهرة الجديدة — الدور الثاني، فوق الصيدلية.</p>
+                        <p class="text-[11px] text-stone-500 mt-1">مفيش موقف خاص، بس فيه باركينج الشارع بعد ٧ مساءً.</p>
+                    </div>
+                    <div class="bg-creamSpa rounded-xl p-4 border border-[#e7e2d8] sm:col-span-2">
+                        <p class="text-[11px] font-bold text-stone-500">قبل الحجز</p>
+                        <ul class="text-xs font-semibold text-stone-600 mt-2 space-y-1.5 list-disc pr-4">
+                            <li>تعالى قبل الموعد ١٠ دقايق عشان الاستمارة القصيرة.</li>
+                            <li>الإلغاء مجاني قبل الموعد بـ٦ ساعات، بعدها بيتحسب ٢٥٪ من السعر.</li>
+                            <li>لو عندك حمل أو إصابة أو ضغط مرتفع، قول للأخصائي قبل الجلسة.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-emeraldSpa-800 text-white rounded-2xl shadow-sm border border-goldSpa-500/40 p-5 space-y-3">
+                <p class="text-xs font-bold text-goldSpa-300">عايز تحجز بسرعة؟</p>
+                <p class="text-sm font-semibold text-emerald-50 leading-relaxed">ابعتلنا الخدمة واليوم والساعة على واتساب وهنرد عليك في دقايق.</p>
+                <button type="button" onclick="waOpen('مساء الخير، عايز أحجز موعد')" class="w-full bg-gradient-to-l from-goldSpa-400 to-goldSpa-500 text-emeraldSpa-950 font-extrabold text-sm px-4 py-3 rounded-xl shadow-md transition cursor-pointer">واتساب المعهد</button>
+                <button type="button" onclick="switchTab('book')" class="w-full bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">احجز من الموقع</button>
+            </div>
+        </div>
+    </section>
+</main>
+<footer class="border-t border-[#e7e2d8] bg-white/70 mt-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+        <p class="font-bold">معهد سكينة للاستشفاء والمساج — نموذج تجريبي للعرض</p>
+        <p>الأرقام والأسماء هنا وهمية لغرض العرض فقط.</p>
+    </div>
+</footer>
+<script>
+(function () {
+  'use strict';
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  var PHONE = '201000000000';
+  var PHONE_DISPLAY = '0100 000 0000';
+  var CUR = 'EGP';
+  function arD(s) { return String(s).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function fmtNum(n) {
+    var v = Math.round(n * 100) / 100;
+    var parts = String(v).split('.');
+    var i = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '٬');
+    return arD(i) + (parts[1] ? '.' + arD(parts[1]) : '');
+  }
+  function money(opt) {
+    return CUR === 'USD' ? '$' + fmtNum(opt.usd) : fmtNum(opt.egp) + ' ج';
+  }
+  function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+  /* ---------- toast + modal styles ---------- */
+  var st = document.createElement('style');
+  st.textContent = [
+    '#mhOv{position:fixed;inset:0;z-index:99998;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(5,26,21,.55)}',
+    '#mhOv.open{display:flex}',
+    '#mhOv .mh-card{background:#fff;border-radius:20px;width:100%;max-width:470px;max-height:88vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.28);direction:rtl;font-family:Cairo,system-ui,sans-serif}',
+    '.mh-lbl{display:block;font-size:11px;font-weight:700;color:#78716c;margin-bottom:5px}',
+    '.mh-in{width:100%;background:#f8f5ef;border:1px solid #e7e2d8;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;color:#292524;outline:none;font-family:inherit}',
+    '.mh-in:focus{border-color:#d5b26a}',
+    '.mh-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
+    '#mhToast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:99999;background:#0f3d33;color:#fff;font-family:Cairo,sans-serif;font-weight:700;font-size:13px;padding:10px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;direction:rtl;max-width:90vw;text-align:center}',
+    '#mhToast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}',
+    '@media (max-width:480px){.mh-row{grid-template-columns:1fr}}'
+  ].join('');
+  document.head.appendChild(st);
+
+  var toastEl = null, toastT = null;
+  function toast(msg) {
+    if (!toastEl) { toastEl = el('<div id="mhToast"></div>'); document.body.appendChild(toastEl); }
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  var ov = el('<div id="mhOv" role="dialog" aria-modal="true"><div class="mh-card"></div></div>');
+  document.body.appendChild(ov);
+  var card = ov.querySelector('.mh-card');
+  ov.addEventListener('click', function (e) { if (e.target === ov) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+  function closeModal() { ov.classList.remove('open'); card.innerHTML = ''; }
+
+  function modal(title, sub, bodyHtml, footHtml) {
+    card.innerHTML = '';
+    var head = el('<div class="p-5 border-b border-[#e7e2d8] flex items-start justify-between gap-3"><div><h3 class="text-base font-extrabold text-emeraldSpa-800">' + title + '</h3>' +
+      (sub ? '<p class="text-[11px] text-stone-500 mt-0.5">' + sub + '</p>' : '') + '</div>' +
+      '<button type="button" data-x="1" class="text-stone-400 hover:text-stone-700 text-xl leading-none px-1 cursor-pointer">×</button></div>');
+    var body = el('<div class="p-5 space-y-3"></div>');
+    body.innerHTML = bodyHtml;
+    card.appendChild(head); card.appendChild(body);
+    if (footHtml) { var foot = el('<div class="p-4 border-t border-[#e7e2d8] flex items-center gap-2">' + footHtml + '</div>'); card.appendChild(foot); }
+    card.querySelectorAll('[data-x]').forEach(function (b) { b.addEventListener('click', closeModal); });
+    ov.classList.add('open');
+    return { body: body, card: card };
+  }
+
+  /* ---------- data ---------- */
+  var services = [
+    { id: 'relax', name: 'مساج استرخائي', cat: 'مساج', icon: 'leaf', desc: 'ضغط هادي على العضلات وزيوت دافئة — أفضل بداية لو أول مرة.', opts: [ {min:30, egp:250, usd:18}, {min:60, egp:350, usd:25}, {min:90, egp:500, usd:35} ] },
+    { id: 'therapy', name: 'مساج علاجي', cat: 'مساج', icon: 'hand', desc: 'عميق على نقاط الألم وتيبس الرقبة والكتف والظهر.', opts: [ {min:60, egp:450, usd:32}, {min:90, egp:650, usd:46} ] },
+    { id: 'thai', name: 'مساج تايلاندي', cat: 'مساج', icon: 'leaf', desc: 'إطالة وضغط بالإيد والرجل على خطوط الطاقة — بدون زيوت.', opts: [ {min:60, egp:400, usd:28}, {min:90, egp:550, usd:39}, {min:120, egp:700, usd:50} ] },
+    { id: 'hammam', name: 'حمام مغربي', cat: 'استشفاء', icon: 'drop', desc: 'بخار وتقشير بالصابون البلدي وطين مغربي وترطيب.', opts: [ {min:60, egp:400, usd:28}, {min:90, egp:550, usd:39} ] },
+    { id: 'skin', name: 'عناية بالبشرة', cat: 'بشرة', icon: 'sparkle', desc: 'تنظيف عميق وتقشير خفيف وماسك حسب نوع البشرة.', opts: [ {min:45, egp:300, usd:21}, {min:60, egp:380, usd:27} ] },
+    { id: 'pkg-relax', name: 'باكدج الاسترخاء', cat: 'باكدج', icon: 'gift', desc: 'مساج استرخائي ٦٠ + حمام مغربي ٦٠ + مشروب أعشاب.', opts: [ {min:120, egp:700, usd:50} ] },
+    { id: 'pkg-royal', name: 'باكدج سكينة الملكي', cat: 'باكدج', icon: 'crown', desc: 'مساج علاجي ٩٠ + حمام مغربي ٦٠ + عناية بالبشرة ٤٥.', opts: [ {min:195, egp:1250, usd:89} ] }
+  ];
+
+  var ICON = {"cal": "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z", "leaf": "M12 21v-11M12 10c0-3.3 2.2-6 5.5-6 0 3.6-2.2 6-5.5 6zM12 14c0-2.6-1.9-4.6-4.6-4.6 0 2.9 1.9 4.6 4.6 4.6z", "users": "M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m5-2.13a4 4 0 100-8 4 4 0 000 8z", "star": "M11.05 3.7l1.9 3.85 4.25.62-3.08 3 .73 4.23-3.8-2-3.8 2 .73-4.23-3.08-3 4.25-.62 1.9-3.85z", "pin": "M17.66 16.66L13.41 20.9a2 2 0 01-2.83 0l-4.24-4.24a8 8 0 1111.32 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z", "drop": "M12 3c2.5 3.5 4 6.5 4 9a4 4 0 11-8 0c0-2.5 1.5-5.5 4-9zM5 19c3 0 6-1 9-1s6 1 9 1", "hand": "M9 11V5a2 2 0 114 0v6m0-4a2 2 0 114 0v5m0-3a2 2 0 114 0v7a6 6 0 01-6 6h-2a6 6 0 01-6-6v-3a2 2 0 114 0", "gift": "M20 12v8a1 1 0 01-1 1H5a1 1 0 01-1-1v-8M2 7h20v5H2zM12 7v14M12 7C9 7 7.5 5.5 8 4s3-1.5 4 3zM12 7c3 0 4.5-1.5 4-3s-3-1.5-4 3z", "crown": "M3 17l2-9 4.5 4L12 5l2.5 7L19 8l2 9H3z", "sparkle": "M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9L18 15z"};
+  function icon(name, cls) { var d = ICON[name] || ICON.leaf; return '<svg class="' + (cls || 'w-5 h-5') + '" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="' + d + '"></path></svg>'; }
+
+  var staff = [
+    { id: 'sara', name: 'سارة عبد الرحمن', role: 'أخصائية مساج علاجي وتايلاندي', years: 8, rating: 4.9, tags: ['علاجي', 'تايلاندي'], bio: 'شغالة في العلاج الطبيعي قبل ما تتخصص في المساج. متخصصة في آلام الرقبة والكتف.' },
+    { id: 'mona', name: 'منى الشريف', role: 'أخصائية مساج استرخائي وحمام مغربي', years: 6, rating: 4.8, tags: ['استرخائي', 'حمام مغربي'], bio: 'أسلوبها هادي وبطيء، ومفضّلة عند العملاء اللي بيحجزوا أول مرة.' },
+    { id: 'hadeer', name: 'هدير فتحي', role: 'أخصائية عناية بالبشرة', years: 5, rating: 4.7, tags: ['بشرة', 'تنظيف عميق'], bio: 'شغالة على البشرة الحساسة والدهنية، وبتشرح روتين البيت بعد كل جلسة.' },
+    { id: 'karim', name: 'كريم منصور', role: 'أخصائي مساج علاجي وإصابات رياضية', years: 10, rating: 4.9, tags: ['علاجي', 'إصابات'], bio: 'شغل مع فرق رياضية، وبيركّز على تأهيل الإصابات القديمة.' },
+    { id: 'noha', name: 'نهى سالم', role: 'أخصائية مساج تايلاندي', years: 7, rating: 4.8, tags: ['تايلاندي', 'إطالة'], bio: 'اتدربت في تشيانغ ماي، وجلساتها معروفة بضغط الرجل والإطالة.' },
+    { id: 'amr', name: 'عمرو زكي', role: 'أخصائي حمام مغربي ومساج استرخائي', years: 4, rating: 4.6, tags: ['حمام مغربي', 'استرخائي'], bio: 'مسؤول الحمام المغربي والتقشير، وبيشتغل على الباكدجات.' }
+  ];
+
+  var reviews = [
+    { name: 'أحمد س.', rating: 5, text: 'حجزت مساج علاجي مع كريم بعد أسبوع شغل على اللابتوب. كتفي بقى أحسن بجد، والمكان نضيف وهادي.', svc: 'مساج علاجي', date: '١٢ ديسمبر ٢٠٢٦' },
+    { name: 'مي ع.', rating: 5, text: 'الحمام المغربي مع منى تجربة تستاهل. البخار مش طويل زيادة، والتقشير محترم، وطلعت بجلد ناعم فعلاً.', svc: 'حمام مغربي', date: '٩ ديسمبر ٢٠٢٦' },
+    { name: 'هاني م.', rating: 4, text: 'الباكدج الملكي طويل شوية — ٣ ساعات ونص. بس لو عندك يوم فاضي يستاهل. الأخصائية كانت محترمة جداً.', svc: 'باكدج سكينة الملكي', date: '٥ ديسمبر ٢٠٢٦' },
+    { name: 'سلمى ح.', rating: 5, text: 'عناية البشرة مع هدير غيّرت روتيني بالكامل. شرحت لي كل خطوة وبعتتلي المنتجات على واتساب.', svc: 'عناية بالبشرة', date: '١ ديسمبر ٢٠٢٦' },
+    { name: 'خالد ر.', rating: 5, text: 'التايلاندي مع نهى قوي جداً لو بتحب ضغط جامد. حسيت بفرق في ظهري تاني يوم.', svc: 'مساج تايلاندي', date: '٢٨ نوفمبر ٢٠٢٦' }
+  ];
+
+  var bookings = [];
+  var seq = 0;
+  var sel = { svcId: 'relax', min: 60, day: 0, hour: null, staffId: '' };
+  function svcById(id) { for (var i = 0; i < services.length; i++) if (services[i].id === id) return services[i]; return services[0]; }
+  function staffById(id) { for (var i = 0; i < staff.length; i++) if (staff[i].id === id) return staff[i]; return null; }
+  function optFor(svc, min) {
+    for (var i = 0; i < svc.opts.length; i++) if (svc.opts[i].min === min) return svc.opts[i];
+    return svc.opts[0];
+  }
+  function minLabel(m) { return fmtNum(m) + ' دقيقة'; }
+  function hourLabel(h) {
+    if (h < 12) return fmtNum(h) + ' ص';
+    if (h === 12) return '١٢ م';
+    if (h > 12) return fmtNum(h - 12) + ' م';
+    return fmtNum(h) + ' ص';
+  }
+
+  var WD = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  var DAYS = [];
+  (function () {
+    var base = new Date();
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+      DAYS.push({ i: i, wd: WD[d.getDay()], dd: d.getDate(), mm: d.getMonth() + 1, d: d });
+    }
+  })();
+  function dayLabel(i) {
+    var x = DAYS[i] || DAYS[0];
+    return x.wd + ' ' + fmtNum(x.dd) + '/' + fmtNum(x.mm);
+  }
+
+  function isTaken(dayIdx, hour) {
+    if (hour >= 22) return true;
+    for (var i = 0; i < bookings.length; i++) {
+      var b = bookings[i];
+      if (b.status !== 'ملغي' && b.day === dayIdx && b.hour === hour) return true;
+    }
+    return ((dayIdx * 7 + hour * 3) % 11 === 0);
+  }
+
+  /* ---------- tabs ---------- */
+  function switchTab(name) {
+    document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.add('hidden'); });
+    var panel = document.getElementById('tab-' + name);
+    if (panel) { panel.classList.remove('hidden'); panel.classList.add('fade-in'); }
+    document.querySelectorAll('.tab-btn').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      b.classList.toggle('tab-active', on);
+      b.classList.toggle('tab-inactive', !on);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  window.switchTab = switchTab;
+
+  /* ---------- booking form ---------- */
+  function fillServiceSelect() {
+    var s = document.getElementById('bk-service');
+    s.innerHTML = services.map(function (x) {
+      return '<option value="' + x.id + '">' + esc(x.name) + '</option>';
+    }).join('');
+    s.value = sel.svcId;
+  }
+  function fillStaffSelect() {
+    var s = document.getElementById('bk-staff');
+    s.innerHTML = '<option value="">أي أخصائي متاح</option>' + staff.map(function (x) {
+      return '<option value="' + x.id + '">' + esc(x.name) + '</option>';
+    }).join('');
+    s.value = sel.staffId;
+  }
+  function renderDurations() {
+    var svc = svcById(sel.svcId);
+    var box = document.getElementById('bk-durations');
+    box.innerHTML = svc.opts.map(function (o) {
+      return '<button type="button" data-min="' + o.min + '" class="chip whitespace-nowrap ' + (o.min === sel.min ? 'on' : '') +
+        ' shrink-0 px-3.5 py-2 rounded-xl border border-[#e7e2d8] bg-white text-xs font-extrabold text-stone-700 cursor-pointer">' +
+        minLabel(o.min) + ' · ' + money(o) + '</button>';
+    }).join('');
+    box.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        sel.min = +b.getAttribute('data-min');
+        renderDurations(); renderSummary();
+      });
+    });
+  }
+  function renderDays() {
+    var box = document.getElementById('bk-days');
+    box.innerHTML = DAYS.map(function (x) {
+      return '<button type="button" data-day="' + x.i + '" class="chip ' + (x.i === sel.day ? 'on' : '') +
+        ' shrink-0 whitespace-nowrap min-w-[74px] px-3 py-2 rounded-xl border border-[#e7e2d8] bg-white text-center cursor-pointer">' +
+        '<span class="block text-[11px] font-extrabold text-stone-700">' + (x.i === 0 ? 'النهاردة' : x.wd) + '</span>' +
+        '<span class="block text-[10px] font-bold text-stone-400 mt-0.5">' + fmtNum(x.dd) + '/' + fmtNum(x.mm) + '</span></button>';
+    }).join('');
+    box.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        sel.day = +b.getAttribute('data-day'); sel.hour = null;
+        renderDays(); renderSlots(); renderSummary();
+      });
+    });
+  }
+  function renderSlots() {
+    var box = document.getElementById('bk-slots');
+    var html = '';
+    for (var h = 9; h <= 22; h++) {
+      var taken = isTaken(sel.day, h);
+      html += '<button type="button" data-h="' + h + '" class="slot whitespace-nowrap ' + (taken ? 'off' : (sel.hour === h ? 'on' : '')) +
+        ' py-2 rounded-xl border border-[#e7e2d8] bg-white text-xs font-extrabold text-stone-700 cursor-pointer" ' +
+        (taken ? 'disabled' : '') + '>' + hourLabel(h) + '</button>';
+    }
+    box.innerHTML = html;
+    box.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        sel.hour = +b.getAttribute('data-h');
+        renderSlots(); renderSummary();
+      });
+    });
+  }
+  function renderSummary() {
+    var svc = svcById(sel.svcId), o = optFor(svc, sel.min), st = staffById(sel.staffId);
+    var rows = [
+      ['الخدمة', esc(svc.name)],
+      ['المدة', minLabel(o.min)],
+      ['اليوم', dayLabel(sel.day)],
+      ['الساعة', sel.hour ? hourLabel(sel.hour) : '<span class="text-goldSpa-300">اختار ساعة</span>'],
+      ['الأخصائي', st ? esc(st.name) : 'أي أخصائي متاح']
+    ];
+    document.getElementById('bk-summary').innerHTML = rows.map(function (r) {
+      return '<div class="flex items-center justify-between gap-2 text-xs"><span class="text-emerald-100/70 font-bold">' + r[0] + '</span><span class="font-extrabold text-white">' + r[1] + '</span></div>';
+    }).join('');
+    document.getElementById('bk-total').textContent = money(o);
+  }
+  function onServiceChange() {
+    sel.svcId = document.getElementById('bk-service').value;
+    var svc = svcById(sel.svcId);
+    sel.min = svc.opts[0].min;
+    renderDurations(); renderSummary();
+  }
+  window.onServiceChange = onServiceChange;
+
+  function focusBooking() {
+    var n = document.getElementById('bk-name');
+    if (n) { n.focus(); }
+  }
+  window.focusBooking = focusBooking;
+
+  function quickPick() {
+    sel.svcId = 'relax'; sel.min = 60; sel.hour = null;
+    document.getElementById('bk-service').value = 'relax';
+    renderDurations(); renderSlots(); renderSummary(); switchTab('book');
+    toast('جهزنا الفورم على مساج استرخائي ٦٠ دقيقة');
+  }
+  window.quickPick = quickPick;
+
+  /* ---------- bookings ---------- */
+  function renderBookings() {
+    var tb = document.getElementById('bk-rows');
+    var empty = document.getElementById('bk-empty');
+    tb.innerHTML = bookings.map(function (b) {
+      var svc = svcById(b.svcId);
+      var badge = b.status === 'مؤكد' ? 'text-emeraldSpa-700 bg-emeraldSpa-50' : b.status === 'ملغي' ? 'text-rose-700 bg-rose-50' : 'text-amber-700 bg-amber-50';
+      var acts = '';
+      if (b.status === 'مبدئي') acts += '<button type="button" data-ok="' + b.id + '" class="text-[11px] font-extrabold text-emeraldSpa-800 bg-emeraldSpa-50 hover:bg-emeraldSpa-100 px-2 py-1 rounded-lg cursor-pointer">تأكيد</button> ';
+      if (b.status !== 'ملغي') acts += '<button type="button" data-cx="' + b.id + '" class="text-[11px] font-extrabold text-rose-700 bg-rose-50 hover:bg-rose-100 px-2 py-1 rounded-lg cursor-pointer">إلغاء</button> ';
+      acts += '<button type="button" data-del="' + b.id + '" class="text-[11px] font-extrabold text-stone-500 bg-stone-100 hover:bg-stone-200 px-2 py-1 rounded-lg cursor-pointer">حذف</button>';
+      return '<tr class="border-b border-stone-100 last:border-0 hover:bg-creamSpa/60">' +
+        '<td class="px-4 py-3"><p class="font-extrabold text-emeraldSpa-800">' + esc(b.name) + '</p><p class="text-[10px] text-stone-400" dir="ltr">' + esc(b.phone) + '</p></td>' +
+        '<td class="px-4 py-3 font-semibold">' + esc(svc.name) + '</td>' +
+        '<td class="px-4 py-3 text-xs font-bold text-stone-500">' + minLabel(b.min) + '</td>' +
+        '<td class="px-4 py-3 text-xs font-bold text-stone-600">' + dayLabel(b.day) + '<br><span class="text-stone-400">' + hourLabel(b.hour) + '</span></td>' +
+        '<td class="px-4 py-3 text-xs font-bold text-stone-600">' + (b.staffId ? esc(staffById(b.staffId).name) : 'أي أخصائي') + '</td>' +
+        '<td class="px-4 py-3 font-black text-emeraldSpa-800 whitespace-nowrap">' + money(b) + '</td>' +
+        '<td class="px-4 py-3"><span class="text-[11px] font-extrabold px-2 py-1 rounded-lg ' + badge + '">' + b.status + '</span></td>' +
+        '<td class="px-4 py-3 whitespace-nowrap">' + acts + '</td>' +
+      '</tr>';
+    }).join('');
+    empty.style.display = bookings.length ? 'none' : '';
+    tb.querySelectorAll('[data-ok]').forEach(function (b) {
+      b.addEventListener('click', function () { setStatus(b.getAttribute('data-ok'), 'مؤكد'); });
+    });
+    tb.querySelectorAll('[data-cx]').forEach(function (b) {
+      b.addEventListener('click', function () { setStatus(b.getAttribute('data-cx'), 'ملغي'); });
+    });
+    tb.querySelectorAll('[data-del]').forEach(function (b) {
+      b.addEventListener('click', function () { removeBooking(b.getAttribute('data-del')); });
+    });
+    updateKPIs();
+  }
+  function setStatus(id, s) {
+    bookings.forEach(function (b) { if (b.id === id) b.status = s; });
+    renderBookings(); renderSlots();
+    toast(s === 'مؤكد' ? 'تم تأكيد الحجز' : 'تم إلغاء الحجز');
+  }
+  function removeBooking(id) {
+    var m = modal('حذف الحجز', 'مش هيترجع تاني.', '<p class="text-sm font-semibold text-stone-600">متأكد إنك عايز تحذف الحجز ده من الجدول؟</p>',
+      '<button type="button" id="del-ok" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">حذف</button>' +
+      '<button type="button" data-x="1" class="flex-1 bg-creamSpa hover:bg-stone-100 text-stone-700 border border-[#e7e2d8] font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">إلغاء</button>');
+    m.card.querySelector('#del-ok').addEventListener('click', function () {
+      bookings = bookings.filter(function (b) { return b.id !== id; });
+      closeModal(); renderBookings(); renderSlots(); toast('اتحذف');
+    });
+  }
+  function updateKPIs() {
+    var live = bookings.filter(function (b) { return b.status !== 'ملغي'; });
+    var rev = 0;
+    live.forEach(function (b) { rev += optFor(svcById(b.svcId), b.min).egp; });
+    document.getElementById('kpi-bookings').textContent = fmtNum(live.length);
+    document.getElementById('kpi-bookings-sub').textContent = live.length ? (fmtNum(bookings.length - live.length) + ' ملغي') : 'مفيش حجوزات لسه';
+    document.getElementById('kpi-revenue').textContent = fmtNum(rev) + ' ج';
+    var sum = 0;
+    reviews.forEach(function (r) { sum += r.rating; });
+    var avg = reviews.length ? (sum / reviews.length) : 0;
+    document.getElementById('kpi-rating').textContent = fmtNum(Math.round(avg * 10) / 10);
+    document.getElementById('kpi-rating-sub').textContent = 'من ٥ — ' + fmtNum(reviews.length) + ' آراء';
+    document.getElementById('rev-avg').textContent = fmtNum(Math.round(avg * 10) / 10);
+    document.getElementById('rev-stars').textContent = stars(Math.round(avg));
+  }
+  function stars(n) { var s = ''; for (var i = 1; i <= 5; i++) s += (i <= n ? '★' : '☆'); return s; }
+  /* ---------- services ---------- */
+  function renderServices() {
+    var g = document.getElementById('svc-grid');
+    g.innerHTML = services.map(function (s) {
+      var rows = s.opts.map(function (o) {
+        return '<div class="flex items-center justify-between gap-2 text-[11px] font-bold text-stone-500"><span>' + minLabel(o.min) + '</span><span class="font-black text-emeraldSpa-800">' + money(o) + '</span></div>';
+      }).join('');
+      return '<div class="bg-white rounded-2xl border border-[#e7e2d8] hover:border-goldSpa-300 transition p-4 flex flex-col gap-2.5" data-svc="' + s.id + '">' +
+        '<div class="flex items-start justify-between gap-2">' +
+          '<div class="flex items-center gap-2 min-w-0"><span class="w-9 h-9 rounded-xl bg-emeraldSpa-50 text-emeraldSpa-700 items-center justify-center shrink-0">' + icon(s.icon) + '</span>' +
+          '<div class="min-w-0"><h3 class="font-extrabold text-emeraldSpa-800 text-sm leading-tight">' + esc(s.name) + '</h3>' +
+          '<span class="inline-block mt-1 text-[10px] font-extrabold text-stone-500 bg-creamSpa px-2 py-0.5 rounded-full">' + esc(s.cat) + '</span></div></div>' +
+        '</div>' +
+        '<p class="text-[11px] text-stone-500 leading-relaxed">' + esc(s.desc) + '</p>' +
+        '<div class="bg-creamSpa/70 rounded-xl p-2.5 space-y-1">' + rows + '</div>' +
+        '<div class="flex items-center gap-1.5 mt-auto">' +
+          '<button type="button" data-book="' + s.id + '" class="flex-1 bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-bold text-[11px] px-2 py-2 rounded-lg transition cursor-pointer">احجز</button>' +
+          '<button type="button" data-edit="' + s.id + '" class="bg-white hover:bg-creamSpa text-stone-600 border border-[#e7e2d8] font-bold text-[11px] px-2.5 py-2 rounded-lg transition cursor-pointer">تعديل</button>' +
+          '<button type="button" data-rm="' + s.id + '" class="bg-white hover:bg-rose-50 text-rose-600 border border-[#e7e2d8] font-bold text-[11px] px-2.5 py-2 rounded-lg transition cursor-pointer">حذف</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    g.querySelectorAll('[data-book]').forEach(function (b) {
+      b.addEventListener('click', function () { pickService(b.getAttribute('data-book')); });
+    });
+    g.querySelectorAll('[data-edit]').forEach(function (b) {
+      b.addEventListener('click', function () { serviceForm(b.getAttribute('data-edit')); });
+    });
+    g.querySelectorAll('[data-rm]').forEach(function (b) {
+      b.addEventListener('click', function () { removeService(b.getAttribute('data-rm')); });
+    });
+  }
+  function pickService(id) {
+    sel.svcId = id; sel.min = svcById(id).opts[0].min; sel.hour = null;
+    fillServiceSelect(); renderDurations(); renderSlots(); renderSummary(); switchTab('book');
+    toast('اخترنا ' + svcById(id).name + ' — كمّل اليوم والساعة');
+  }
+  window.pickService = pickService;
+
+  function serviceForm(id) {
+    var s = id ? svcById(id) : null;
+    var o = s ? s.opts[0] : { min: 60, egp: 0, usd: 0 };
+    var body =
+      '<div><label class="mh-lbl" for="sf-name">اسم الخدمة</label><input id="sf-name" class="mh-in" value="' + esc(s ? s.name : '') + '" placeholder="مثال: مساج بالأحجار الساخنة"></div>' +
+      '<div class="mh-row">' +
+        '<div><label class="mh-lbl" for="sf-cat">الفئة</label><input id="sf-cat" class="mh-in" value="' + esc(s ? s.cat : 'مساج') + '" placeholder="مساج"></div>' +
+        '<div><label class="mh-lbl" for="sf-min">المدة (دقيقة)</label><input id="sf-min" class="mh-in" type="number" inputmode="numeric" value="' + o.min + '"></div>' +
+      '</div>' +
+      '<div class="mh-row">' +
+        '<div><label class="mh-lbl" for="sf-egp">السعر بالجنيه</label><input id="sf-egp" class="mh-in" type="number" inputmode="decimal" value="' + o.egp + '"></div>' +
+        '<div><label class="mh-lbl" for="sf-usd">السعر بالدولار</label><input id="sf-usd" class="mh-in" type="number" inputmode="decimal" value="' + o.usd + '"></div>' +
+      '</div>' +
+      '<div><label class="mh-lbl" for="sf-desc">وصف قصير</label><textarea id="sf-desc" class="mh-in" rows="2" placeholder="سطرين للعميل">' + esc(s ? s.desc : '') + '</textarea></div>' +
+      '<p class="text-[10px] text-stone-400 leading-relaxed">التعديل بيغيّر السعر في تاب الخدمات وفي الحجوزات الجديدة. الحجوزات القديمة بتحتفظ بسعرها.</p>';
+    var m = modal(s ? 'تعديل الخدمة' : 'خدمة جديدة', 'الأسعار بالجنيه والدولار مع بعض.', body,
+      '<button type="button" id="sf-save" class="flex-1 bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">حفظ</button>' +
+      '<button type="button" data-x="1" class="flex-1 bg-creamSpa hover:bg-stone-100 text-stone-700 border border-[#e7e2d8] font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">إلغاء</button>');
+    m.card.querySelector('#sf-save').addEventListener('click', function () {
+      var name = m.card.querySelector('#sf-name').value.trim();
+      var cat = m.card.querySelector('#sf-cat').value.trim() || 'مساج';
+      var min = parseInt(m.card.querySelector('#sf-min').value, 10) || 60;
+      var egp = parseFloat(m.card.querySelector('#sf-egp').value) || 0;
+      var usd = parseFloat(m.card.querySelector('#sf-usd').value) || 0;
+      var desc = m.card.querySelector('#sf-desc').value.trim();
+      if (name.length < 3) { toast('اكتب اسم خدمة واضح'); return; }
+      if (egp <= 0) { toast('السعر لازم يكون أكبر من صفر'); return; }
+      if (s) {
+        s.name = name; s.cat = cat; s.desc = desc; s.opts = [{ min: min, egp: egp, usd: usd }];
+      } else {
+        services.push({ id: 'svc' + (++seq), name: name, cat: cat, icon: 'leaf', desc: desc || 'خدمة جديدة في المعهد.', opts: [{ min: min, egp: egp, usd: usd }] });
+      }
+      closeModal(); renderServices(); renderPackages(); fillServiceSelect();
+      if (!svcById(sel.svcId)) { sel.svcId = services[0].id; }
+      sel.min = optFor(svcById(sel.svcId), sel.min).min;
+      renderDurations(); renderSummary(); toast('تم الحفظ');
+    });
+  }
+  window.serviceForm = serviceForm;
+  window.removeService = removeService;
+
+  function removeService(id) {
+    if (services.length <= 1) { toast('لازم تفضل خدمة واحدة على الأقل'); return; }
+    var s = svcById(id);
+    var m = modal('حذف خدمة', 'الخدمة هتختفي من القايمة.', '<p class="text-sm font-semibold text-stone-600">تحذف «' + esc(s.name) + '» من قائمة الخدمات؟</p>',
+      '<button type="button" id="rs-ok" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">حذف</button>' +
+      '<button type="button" data-x="1" class="flex-1 bg-creamSpa hover:bg-stone-100 text-stone-700 border border-[#e7e2d8] font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">إلغاء</button>');
+    m.card.querySelector('#rs-ok').addEventListener('click', function () {
+      services = services.filter(function (x) { return x.id !== id; });
+      if (sel.svcId === id) { sel.svcId = services[0].id; sel.min = services[0].opts[0].min; }
+      closeModal(); renderServices(); renderPackages(); fillServiceSelect(); renderDurations(); renderSummary(); toast('اتحذفت');
+    });
+  }
+
+  function renderPackages() {
+    var g = document.getElementById('pkg-grid');
+    var pkgs = services.filter(function (s) { return s.cat === 'باكدج'; });
+    if (!pkgs.length) { g.innerHTML = '<p class="text-xs font-bold text-stone-400">مفيش باكدجات متاحة دلوقتي.</p>'; return; }
+    g.innerHTML = pkgs.map(function (p) {
+      var o = p.opts[0];
+      return '<div class="bg-creamSpa border border-[#e7e2d8] rounded-xl p-4 flex flex-col gap-2">' +
+        '<div class="flex items-center gap-2"><span class="text-emeraldSpa-700">' + icon(p.icon) + '</span><h4 class="font-extrabold text-emeraldSpa-800 text-sm">' + esc(p.name) + '</h4></div>' +
+        '<p class="text-[11px] text-stone-500 leading-relaxed">' + esc(p.desc) + '</p>' +
+        '<div class="flex items-center justify-between mt-1"><span class="text-[11px] font-bold text-stone-500">' + minLabel(o.min) + '</span><span class="font-black text-emeraldSpa-800 text-sm">' + money(o) + '</span></div>' +
+        '<button type="button" data-pkg="' + p.id + '" class="mt-1 bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-bold text-[11px] px-3 py-2 rounded-lg transition cursor-pointer">احجز الباكدج</button>' +
+      '</div>';
+    }).join('');
+    g.querySelectorAll('[data-pkg]').forEach(function (b) {
+      b.addEventListener('click', function () { pickService(b.getAttribute('data-pkg')); });
+    });
+  }
+
+  /* ---------- team ---------- */
+  function renderTeam() {
+    var g = document.getElementById('team-grid');
+    g.innerHTML = staff.map(function (p) {
+      var initials = p.name.charAt(0);
+      return '<div class="bg-white rounded-2xl border border-[#e7e2d8] hover:border-goldSpa-300 transition p-4 flex flex-col gap-2.5">' +
+        '<div class="flex items-center gap-3">' +
+          '<div class="w-11 h-11 rounded-full bg-gradient-to-br from-emeraldSpa-700 to-emeraldSpa-900 text-goldSpa-300 font-black text-sm flex items-center justify-center shrink-0">' + esc(initials) + '</div>' +
+          '<div class="min-w-0"><h3 class="font-extrabold text-emeraldSpa-800 text-sm leading-tight">' + esc(p.name) + '</h3>' +
+          '<p class="text-[11px] text-stone-500">' + esc(p.role) + '</p></div>' +
+        '</div>' +
+        '<div class="flex items-center gap-2 text-[11px] font-bold text-stone-500">' +
+          '<span class="text-amber-500 text-xs">' + stars(Math.round(p.rating)) + '</span>' +
+          '<span>' + fmtNum(p.rating) + '</span><span class="text-stone-300">|</span><span>' + fmtNum(p.years) + ' سنين خبرة</span>' +
+        '</div>' +
+        '<div class="flex flex-wrap gap-1.5">' + p.tags.map(function (t) {
+          return '<span class="text-[10px] font-extrabold text-emeraldSpa-700 bg-emeraldSpa-50 px-2 py-0.5 rounded-full">' + esc(t) + '</span>';
+        }).join('') + '</div>' +
+        '<div class="flex items-center gap-1.5 mt-auto">' +
+          '<button type="button" data-with="' + p.id + '" class="flex-1 bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-bold text-[11px] px-2 py-2 rounded-lg transition cursor-pointer">احجز مع</button>' +
+          '<button type="button" data-bio="' + p.id + '" class="bg-white hover:bg-creamSpa text-stone-600 border border-[#e7e2d8] font-bold text-[11px] px-2.5 py-2 rounded-lg transition cursor-pointer">نبذة</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    g.querySelectorAll('[data-with]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-with');
+        sel.staffId = id; fillStaffSelect(); renderSummary(); switchTab('book');
+        toast('الأخصائي: ' + staffById(id).name);
+      });
+    });
+    g.querySelectorAll('[data-bio]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = staffById(b.getAttribute('data-bio'));
+        modal(p.name, p.role, '<p class="text-sm font-semibold text-stone-600 leading-relaxed">' + esc(p.bio) + '</p>' +
+          '<div class="flex items-center gap-2 text-xs font-bold text-stone-500 pt-1"><span class="text-amber-500">' + stars(Math.round(p.rating)) + '</span><span>' + fmtNum(p.rating) + ' من ٥</span><span class="text-stone-300">|</span><span>' + fmtNum(p.years) + ' سنين خبرة</span></div>',
+          '<button type="button" id="bio-book" class="flex-1 bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">احجز مع ' + esc(p.name.split(' ')[0]) + '</button>' +
+          '<button type="button" data-x="1" class="flex-1 bg-creamSpa hover:bg-stone-100 text-stone-700 border border-[#e7e2d8] font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">إغلاق</button>');
+        card.querySelector('#bio-book').addEventListener('click', function () {
+          sel.staffId = p.id; fillStaffSelect(); renderSummary(); closeModal(); switchTab('book');
+          toast('الأخصائي: ' + p.name);
+        });
+      });
+    });
+  }
+  /* ---------- reviews ---------- */
+  function renderReviews() {
+    var l = document.getElementById('rev-list');
+    l.innerHTML = reviews.map(function (r) {
+      return '<div class="border border-[#e7e2d8] rounded-xl p-3.5 bg-creamSpa/40">' +
+        '<div class="flex items-center justify-between gap-2">' +
+          '<p class="font-extrabold text-emeraldSpa-800 text-sm">' + esc(r.name) + '</p>' +
+          '<span class="text-amber-500 text-xs">' + stars(r.rating) + '</span>' +
+        '</div>' +
+        '<p class="text-xs font-semibold text-stone-600 leading-relaxed mt-1.5">' + esc(r.text) + '</p>' +
+        '<div class="flex items-center gap-2 mt-2 text-[10px] font-bold text-stone-400"><span>' + esc(r.svc) + '</span><span>·</span><span>' + esc(r.date) + '</span></div>' +
+      '</div>';
+    }).join('');
+  }
+  var rvRating = 5;
+  function renderStarPick() {
+    var box = document.getElementById('rv-stars-pick');
+    box.innerHTML = '';
+    for (var i = 1; i <= 5; i++) {
+      (function (n) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'star-btn cursor-pointer ' + (n <= rvRating ? 'text-amber-500' : 'text-stone-300');
+        b.textContent = '★';
+        b.setAttribute('aria-label', 'تقييم ' + n);
+        b.addEventListener('click', function () { rvRating = n; renderStarPick(); });
+        box.appendChild(b);
+      })(i);
+    }
+  }
+  function addReview() {
+    var name = document.getElementById('rv-name').value.trim() || 'عميل';
+    var text = document.getElementById('rv-text').value.trim();
+    if (text.length < 5) { toast('اكتب رأيك في سطرين على الأقل'); return; }
+    var today = new Date();
+    reviews.unshift({ name: name, rating: rvRating, text: text, svc: 'زيارة للمعهد', date: fmtNum(today.getDate()) + ' ' + ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][today.getMonth()] + ' ' + fmtNum(today.getFullYear()) });
+    document.getElementById('rv-name').value = '';
+    document.getElementById('rv-text').value = '';
+    rvRating = 5;
+    renderStarPick(); renderReviews(); updateKPIs(); toast('شكراً — رأيك ظهر في الصفحة');
+  }
+  window.addReview = addReview;
+
+  /* ---------- contact ---------- */
+  function waOpen(text) {
+    var url = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text || 'مساء الخير، عايز أحجز موعد في معهد سكينة');
+    window.open(url, '_blank', 'noopener');
+  }
+  window.waOpen = waOpen;
+  function copyPhone() {
+    var t = PHONE_DISPLAY;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('اتنسخ الرقم: ' + t); }, function () { toast('الرقم: ' + t); });
+    } else { toast('الرقم: ' + t); }
+  }
+  window.copyPhone = copyPhone;
+
+  /* ---------- confirm booking ---------- */
+  function confirmBooking() {
+    var name = document.getElementById('bk-name').value.trim();
+    var phone = document.getElementById('bk-phone').value.trim();
+    var note = document.getElementById('bk-note').value.trim();
+    var digits = phone.replace(/[^0-9]/g, '');
+    if (name.length < 3) { toast('اكتب اسم العميل'); document.getElementById('bk-name').focus(); return; }
+    if (digits.length < 10) { toast('رقم الموبايل ناقص'); document.getElementById('bk-phone').focus(); return; }
+    if (!sel.hour) { toast('اختار ساعة من المتاح'); return; }
+    var svc = svcById(sel.svcId), o = optFor(svc, sel.min);
+    var b = { id: 'bk' + (++seq), name: name, phone: phone, svcId: svc.id, min: o.min, egp: o.egp, usd: o.usd, day: sel.day, hour: sel.hour, staffId: sel.staffId, note: note, status: 'مبدئي' };
+    bookings.unshift(b);
+    document.getElementById('bk-name').value = '';
+    document.getElementById('bk-phone').value = '';
+    document.getElementById('bk-note').value = '';
+    sel.hour = null;
+    renderBookings(); renderSlots(); renderSummary();
+    toast('تم تسجيل الحجز — مبدئي لحد التأكيد');
+    var st = staffById(b.staffId);
+    var lines = [
+      'حجز جديد في معهد سكينة',
+      'الاسم: ' + b.name,
+      'الموبايل: ' + b.phone,
+      'الخدمة: ' + svc.name,
+      'المدة: ' + minLabel(b.min),
+      'الموعد: ' + dayLabel(b.day) + ' — ' + hourLabel(b.hour),
+      'الأخصائي: ' + (st ? st.name : 'أي أخصائي متاح'),
+      'السعر: ' + money(b)
+    ];
+    if (b.note) lines.push('ملاحظات: ' + b.note);
+    var m = modal('تم تسجيل الحجز', 'الحجز مبدئي — يتأكد على واتساب.', 
+      '<div class="bg-creamSpa border border-[#e7e2d8] rounded-xl p-3.5 space-y-1.5">' + lines.slice(1).map(function (t) {
+        var p = t.split(': ');
+        return '<div class="flex items-center justify-between gap-2 text-xs"><span class="text-stone-500 font-bold">' + esc(p[0]) + '</span><span class="font-extrabold text-emeraldSpa-800 text-left">' + esc(p.slice(1).join(': ')) + '</span></div>';
+      }).join('') + '</div>',
+      '<button type="button" id="bk-wa" class="flex-1 bg-[#1f7a4d] hover:bg-[#186040] text-white font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">إرسال على واتساب</button>' +
+      '<button type="button" data-x="1" class="flex-1 bg-creamSpa hover:bg-stone-100 text-stone-700 border border-[#e7e2d8] font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">تم</button>');
+    card.querySelector('#bk-wa').addEventListener('click', function () { waOpen(lines.join('\n')); });
+  }
+  window.confirmBooking = confirmBooking;
+
+  function seedDemo() {
+    var demo = [
+      { name: 'نورا حسن', phone: '01001234567', svcId: 'therapy', min: 60, day: 0, hour: 17, staffId: 'karim', status: 'مؤكد' },
+      { name: 'محمود عبد الله', phone: '01112345678', svcId: 'hammam', min: 90, day: 1, hour: 19, staffId: 'amr', status: 'مبدئي' },
+      { name: 'ريم فؤاد', phone: '01223456789', svcId: 'pkg-relax', min: 120, day: 2, hour: 15, staffId: 'mona', status: 'مؤكد' }
+    ];
+    demo.forEach(function (d) {
+      var svc = svcById(d.svcId);
+      if (!svc) return;
+      var o = optFor(svc, d.min);
+      bookings.push({ id: 'bk' + (++seq), name: d.name, phone: d.phone, svcId: d.svcId, min: o.min, egp: o.egp, usd: o.usd, day: d.day, hour: d.hour, staffId: d.staffId, note: '', status: d.status });
+    });
+    renderBookings(); renderSlots(); toast('اتضافت ٣ حجوزات تجريبية');
+  }
+  window.seedDemo = seedDemo;
+
+  function setCurrency(c) {
+    CUR = c;
+    document.getElementById('cur-egp').className = 'px-3 py-1.5 rounded-lg transition cursor-pointer ' + (c === 'EGP' ? 'bg-emeraldSpa-800 text-white' : 'text-stone-600');
+    document.getElementById('cur-usd').className = 'px-3 py-1.5 rounded-lg transition cursor-pointer ' + (c === 'USD' ? 'bg-emeraldSpa-800 text-white' : 'text-stone-600');
+    renderServices(); renderPackages(); renderDurations(); renderSummary(); renderBookings();
+    toast(c === 'EGP' ? 'الأسعار بالجنيه المصري' : 'الأسعار بالدولار (للخليج)');
+  }
+  window.setCurrency = setCurrency;
+
+  /* ---------- init ---------- */
+  (function init() {
+    var d = new Date();
+    var wd = WD[d.getDay()];
+    var months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    document.getElementById('hdr-date').textContent = wd + '، ' + fmtNum(d.getDate()) + ' ' + months[d.getMonth()] + ' ' + fmtNum(d.getFullYear());
+    document.getElementById('wa-banner').setAttribute('href', 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent('مساء الخير، عايز أعرف تفاصيل معهد سكينة'));
+    document.getElementById('ct-phone').textContent = PHONE_DISPLAY;
+    fillServiceSelect(); fillStaffSelect();
+    renderDurations(); renderDays(); renderSlots(); renderSummary();
+    renderServices(); renderPackages(); renderTeam(); renderReviews(); renderStarPick();
+    renderBookings();
+    document.getElementById('bk-service').addEventListener('change', onServiceChange);
+    document.getElementById('bk-staff').addEventListener('change', function () { sel.staffId = this.value; renderSummary(); });
+    var h = (location.hash || '').replace('#','');
+    if (h) switchTab(h);
+  })();
+})();
+</script>
+</body>
+</html>

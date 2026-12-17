@@ -721,6 +721,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     return m ? parseFloat(m[0]) : 0;
   }
   function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; }
+  function elRow(html) { var t = document.createElement('tbody'); t.innerHTML = html.trim(); return t.firstElementChild; }
 
   /* ---------- styles ---------- */
   var st = document.createElement('style');
@@ -970,7 +971,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
           ? '<span class="text-[11px] font-bold bg-goldSpa-50 text-goldSpa-600 border border-goldSpa-300/60 px-2 py-0.5 rounded-full">خصم ' + arD(off) + '%</span>'
           : '<span class="text-[11px] text-stone-400">بدون</span>';
         var label = completeLabel();
-        var row = el(
+        var row = elRow(
           '<tr class="hover:bg-goldSpa-50/40 transition">' +
           '<td class="px-4 py-4 whitespace-nowrap"><p class="font-extrabold text-stone-800">' + d.name + '</p><p class="text-[11px] text-stone-500" dir="ltr" style="text-align:right;">' + (d.phone || '') + '</p></td>' +
           '<td class="px-4 py-4 "><p class="font-semibold text-stone-700">' + svc.name + '</p></td>' +

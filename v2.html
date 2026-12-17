@@ -27,7 +27,9 @@
     ::-webkit-scrollbar { height: 6px; width: 6px; }
     ::-webkit-scrollbar-track { background: #efe9de; }
     ::-webkit-scrollbar-thumb { background: #c8a15a; border-radius: 9999px; }
-    .tab-active { background: linear-gradient(135deg,#0f3d33 0%,#166050 100%); color:#fff; box-shadow: 0 8px 18px -6px rgba(15,61,51,.45); border-color:#0f3d33; }
+    .tab-active { background: linear-gradient(135deg,#0f3d33 0%,#166050 100%); color:#fff; box-shadow: 0 8px 18px -6px rgba(15,61,51,.45); border-color:#0f3d33; position:relative; }
+    .tab-active::after { content:""; position:absolute; left:14px; right:14px; bottom:-7px; height:3px; border-radius:3px; background:#c8a15a; }
+    nav::-webkit-scrollbar { height: 0; }
     .tab-inactive { background-color:#fff; color:#57534e; border:1px solid #e7e2d8; }
     .tab-inactive:hover { background-color:#fbf7ee; color:#0f3d33; border-color:#d5b26a; }
     .fade-in { animation: fadeIn .25s cubic-bezier(.16,1,.3,1); }
@@ -93,40 +95,40 @@
     </div>
     <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5 flex-1">
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="ملخص الأداء التنفيذي">
-            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition flex items-start justify-between">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition flex items-start justify-between">
                 <div class="space-y-1">
                     <p class="text-[11px] sm:text-xs font-bold text-stone-500">إيرادات اليوم (بعد الخصم)</p>
-                    <p class="text-lg sm:text-2xl font-black text-emeraldSpa-800 tracking-tight">١٬٢٧٣ د.ك</p>
+                    <p class="text-xl sm:text-3xl font-black text-emeraldSpa-800 tracking-tight">١٬٢٧٣ د.ك</p>
                     <span class="inline-flex items-center text-[10px] sm:text-[11px] font-bold text-goldSpa-600 bg-goldSpa-50 px-2 py-0.5 rounded-full">خصومات اليوم: ١٢٧ د.ك</span>
                 </div>
                 <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-emeraldSpa-50 text-emeraldSpa-800 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 </div>
             </div>
-            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition flex items-start justify-between">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition flex items-start justify-between">
                 <div class="space-y-1">
                     <p class="text-[11px] sm:text-xs font-bold text-stone-500">الجلسات المكتملة</p>
-                    <p class="text-lg sm:text-2xl font-black text-emeraldSpa-800 tracking-tight">٢ / ٥</p>
+                    <p class="text-xl sm:text-3xl font-black text-emeraldSpa-800 tracking-tight">٢ / ٥</p>
                     <span class="inline-flex items-center text-[10px] sm:text-[11px] font-bold text-stone-600 bg-stone-100 px-2 py-0.5 rounded-full">٣ قيد الانتظار / مؤكد</span>
                 </div>
                 <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-teal-50 text-emeraldSpa-800 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 </div>
             </div>
-            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition flex items-start justify-between">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition flex items-start justify-between">
                 <div class="space-y-1">
                     <p class="text-[11px] sm:text-xs font-bold text-stone-500">عمولات الفريق والاستقبال</p>
-                    <p class="text-lg sm:text-2xl font-black text-emeraldSpa-800 tracking-tight">٢٩١ د.ك</p>
+                    <p class="text-xl sm:text-3xl font-black text-emeraldSpa-800 tracking-tight">٢٩١ د.ك</p>
                     <span class="inline-flex items-center text-[10px] sm:text-[11px] font-bold text-goldSpa-600 bg-goldSpa-50 px-2 py-0.5 rounded-full">تشمل الاستقبال (٥%)</span>
                 </div>
                 <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-goldSpa-50 text-goldSpa-600 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                 </div>
             </div>
-            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition flex items-start justify-between">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition flex items-start justify-between">
                 <div class="space-y-1">
                     <p class="text-[11px] sm:text-xs font-bold text-stone-500">تنبيهات المخزون</p>
-                    <p class="text-lg sm:text-2xl font-black text-emeraldSpa-800 tracking-tight">٢</p>
+                    <p class="text-xl sm:text-3xl font-black text-emeraldSpa-800 tracking-tight">٢</p>
                     <span class="inline-flex items-center text-[10px] sm:text-[11px] font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full">أصناف تحتاج تعبئة</span>
                 </div>
                 <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
@@ -171,9 +173,9 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm text-right">
                         <thead class="bg-creamSpa text-stone-600 text-xs font-extrabold border-b border-[#e7e2d8]">
-                            <tr><th class="px-4 py-3.5">العميل</th><th class="px-4 py-3.5">الخدمة</th><th class="px-4 py-3.5">الأخصائي</th><th class="px-4 py-3.5">الموعد</th><th class="px-4 py-3.5">السعر الأصلي</th><th class="px-4 py-3.5">الخصم / العرض</th><th class="px-4 py-3.5">السعر النهائي</th><th class="px-4 py-3.5">الحالة</th><th class="px-4 py-3.5"><span class="block text-center">إجراءات</span></th></tr>
+                            <tr><th class="px-4 py-4">العميل</th><th class="px-4 py-4">الخدمة</th><th class="px-4 py-4">الأخصائي</th><th class="px-4 py-4">الموعد</th><th class="px-4 py-4">السعر الأصلي</th><th class="px-4 py-4">الخصم / العرض</th><th class="px-4 py-4">السعر النهائي</th><th class="px-4 py-4">الحالة</th><th class="px-4 py-4"><span class="block text-center">إجراءات</span></th></tr>
                         </thead>
-                        <tbody class="divide-y divide-stone-100"><tr class="hover:bg-goldSpa-50/40 transition"><td class="px-4 py-3.5 whitespace-nowrap"><p class="font-extrabold text-stone-800">طارق السيد</p><p class="text-[11px] text-stone-500" dir="ltr" style="text-align:right;">01011223344</p></td><td class="px-4 py-3.5 "><p class="font-semibold text-stone-700">مساج استرخائي باللافندر</p></td><td class="px-4 py-3.5 whitespace-nowrap text-stone-700 font-semibold">محمود علي</td><td class="px-4 py-3.5 whitespace-nowrap"><span class="bg-creamSpa text-stone-700 text-xs font-bold px-2.5 py-1 rounded-lg border border-[#e7e2d8]">12:00</span></td><td class="px-4 py-3.5 whitespace-nowrap text-xs font-bold text-stone-700">٥٥٠ د.ك</td><td class="px-4 py-3.5 whitespace-nowrap"><span class="text-[11px] text-stone-400">بدون</span></td><td class="px-4 py-3.5 whitespace-nowrap font-black text-emeraldSpa-800">٥٥٠ د.ك</td><td class="px-4 py-3.5 whitespace-nowrap"><span class="text-xs font-bold px-2.5 py-1 rounded-full border bg-emerald-50 text-emerald-800 border-emerald-200">مكتمل</span></td><td class="px-4 py-3.5 whitespace-nowrap"><div class="flex items-center justify-center gap-1.5"><span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1.5 rounded-xl border border-emerald-100">مكتملة ✓</span><button type="button" class="bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer">واتساب</button></div></td></tr><tr class="hover:bg-goldSpa-50/40 transition"><td class="px-4 py-3.5 whitespace-nowrap"><p class="font-extrabold text-stone-800">منى عبد الرحمن</p><p class="text-[11px] text-stone-500" dir="ltr" style="text-align:right;">01122334455</p></td><td class="px-4 py-3.5 "><p class="font-semibold text-stone-700">تنظيف بشرة عميق (هيدرافيشل)</p><p class="text-[10px] font-bold text-goldSpa-600">عرض ولاء</p></td><td class="px-4 py-3.5 whitespace-nowrap text-stone-700 font-semibold">سارة إبراهيم</td><td class="px-4 py-3.5 whitespace-nowrap"><span class="bg-creamSpa text-stone-700 text-xs font-bold px-2.5 py-1 rounded-lg border border-[#e7e2d8]">13:30</span></td><td class="px-4 py-3.5 whitespace-nowrap text-xs font-bold line-through text-stone-400">٨٥٠ د.ك</td><td class="px-4 py-3.5 whitespace-nowrap"><span class="text-[11px] font-bold bg-goldSpa-50 text-goldSpa-600 border border-goldSpa-300/60 px-2 py-0.5 rounded-full">خصم 15%</span></td><td class="px-4 py-3.5 whitespace-nowrap font-black text-emeraldSpa-800">٧٢٣ د.ك</td><td class="px-4 py-3.5 whitespace-nowrap"><span class="text-xs font-bold px-2.5 py-1 rounded-full border bg-emerald-50 text-emerald-800 border-emerald-200">مكتمل</span></td><td class="px-4 py-3.5 whitespace-nowrap"><div class="flex items-center justify-center gap-1.5"><span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1.5 rounded-xl border border-emerald-100">مكتملة ✓</span><button type="button" class="bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer">واتساب</button></div></td></tr><tr class="hover:bg-goldSpa-50/40 transition"><td class="px-4 py-3.5 whitespace-nowrap"><p class="font-extrabold text-stone-800">يوسف خليل</p><p class="text-[11px] text-stone-500" dir="ltr" style="text-align:right;">01233445566</p></td><td class="px-4 py-3.5 "><p class="font-semibold text-stone-700">مساج علاجي للعضلات</p><p class="text-[10px] font-bold text-goldSpa-600">خدمة مجانية VIP</p></td><td class="px-4 py-3.5 whitespace-nowrap text-stone-700 font-semibold">كريم حسن</td><td class="px-4 py-3.5 whitespace-nowrap"><span class="bg-creamSpa text-stone-700 text-xs font-bold px-2.5 py-1 rounded-lg border border-[#e7e2d8]">15:30</span></td><td class="px-4 py-3.5 whitespace-nowrap text-xs font-bold line-through text-stone-400">٧٠٠ د.ك</td><td class="px-4 py-3.5 whitespace-nowrap"><span class="text-[11px] font-bold bg-violet-50 text-violet-700 border border-violet-200 px-2 py-0.5 rounded-full">مجاني 100%</span></td><td class="px-4 py-3.5 whitespace-nowrap font-black text-emeraldSpa-800">٠ د.ك</td><td class="px-4 py-3.5 whitespace-nowrap"><span class="text-xs font-bold px-2.5 py-1 rounded-full border bg-sky-50 text-sky-700 border-sky-200">مؤكد</span></td><td class="px-4 py-3.5 whitespace-nowrap"><div class="flex items-center justify-center gap-1.5"><button type="button" class="bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white text-xs font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer">إتمام الجلسة</button><button type="button" class="bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer">واتساب</button></div></td></tr><tr class="hover:bg-goldSpa-50/40 transition"><td class="px-4 py-3.5 whitespace-nowrap"><p class="font-extrabold text-stone-800">ندي محمود</p><p class="text-[11px] text-stone-500" dir="ltr" style="text-align:right;">01544556677</p></td><td class="px-4 py-3.5 "><p class="font-semibold text-stone-700">باقة سبا ملكية كاملة</p><p class="text-[10px] font-bold text-goldSpa-600">عرض نهاية الأسبوع</p></td><td class="px-4 py-3.5 whitespace-nowrap text-stone-700 font-semibold">سارة إبراهيم</td><td class="px-4 py-3.5 whitespace-nowrap"><span class="bg-creamSpa text-stone-700 text-xs font-bold px-2.5 py-1 rounded-lg border border-[#e7e2d8]">17:00</span></td><td class="px-4 py-3.5 whitespace-nowrap text-xs font-bold line-through text-stone-400">١٬٤٠٠ د.ك</td><td class="px-4 py-3.5 whitespace-nowrap"><span class="text-[11px] font-bold bg-goldSpa-50 text-goldSpa-600 border border-goldSpa-300/60 px-2 py-0.5 rounded-full">خصم 20%</span></td><td class="px-4 py-3.5 whitespace-nowrap font-black text-emeraldSpa-800">١٬١٢٠ د.ك</td><td class="px-4 py-3.5 whitespace-nowrap"><span class="text-xs font-bold px-2.5 py-1 rounded-full border bg-sky-50 text-sky-700 border-sky-200">مؤكد</span></td><td class="px-4 py-3.5 whitespace-nowrap"><div class="flex items-center justify-center gap-1.5"><button type="button" class="bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white text-xs font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer">إتمام الجلسة</button><button type="button" class="bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer">واتساب</button></div></td></tr><tr class="hover:bg-goldSpa-50/40 transition"><td class="px-4 py-3.5 whitespace-nowrap"><p class="font-extrabold text-stone-800">عمر فتحي</p><p class="text-[11px] text-stone-500" dir="ltr" style="text-align:right;">01099887766</p></td><td class="px-4 py-3.5 "><p class="font-semibold text-stone-700">حمام مغربي ملكي</p></td><td class="px-4 py-3.5 whitespace-nowrap text-stone-700 font-semibold">كريم حسن</td><td class="px-4 py-3.5 whitespace-nowrap"><span class="bg-creamSpa text-stone-700 text-xs font-bold px-2.5 py-1 rounded-lg border border-[#e7e2d8]">19:00</span></td><td class="px-4 py-3.5 whitespace-nowrap text-xs font-bold text-stone-700">٩٥٠ د.ك</td><td class="px-4 py-3.5 whitespace-nowrap"><span class="text-[11px] text-stone-400">بدون</span></td><td class="px-4 py-3.5 whitespace-nowrap font-black text-emeraldSpa-800">٩٥٠ د.ك</td><td class="px-4 py-3.5 whitespace-nowrap"><span class="text-xs font-bold px-2.5 py-1 rounded-full border bg-sky-50 text-sky-700 border-sky-200">مؤكد</span></td><td class="px-4 py-3.5 whitespace-nowrap"><div class="flex items-center justify-center gap-1.5"><button type="button" class="bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white text-xs font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer">إتمام الجلسة</button><button type="button" class="bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer">واتساب</button></div></td></tr></tbody>
+                        <tbody class="divide-y divide-stone-100"><tr class="hover:bg-goldSpa-50/40 transition"><td class="px-4 py-4 whitespace-nowrap"><p class="font-extrabold text-stone-800">طارق السيد</p><p class="text-[11px] text-stone-500" dir="ltr" style="text-align:right;">01011223344</p></td><td class="px-4 py-4 "><p class="font-semibold text-stone-700">مساج استرخائي باللافندر</p></td><td class="px-4 py-4 whitespace-nowrap text-stone-700 font-semibold">محمود علي</td><td class="px-4 py-4 whitespace-nowrap"><span class="bg-creamSpa text-stone-700 text-xs font-bold px-2.5 py-1 rounded-lg border border-[#e7e2d8]">12:00</span></td><td class="px-4 py-3.5 whitespace-nowrap text-xs font-bold text-stone-700">٥٥٠ د.ك</td><td class="px-4 py-4 whitespace-nowrap"><span class="text-[11px] text-stone-400">بدون</span></td><td class="px-4 py-3.5 whitespace-nowrap font-black text-emeraldSpa-800">٥٥٠ د.ك</td><td class="px-4 py-4 whitespace-nowrap"><span class="text-xs font-bold px-2.5 py-1 rounded-full border bg-emerald-50 text-emerald-800 border-emerald-200">مكتمل</span></td><td class="px-4 py-4 whitespace-nowrap"><div class="flex items-center justify-center gap-1.5"><span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1.5 rounded-xl border border-emerald-100">مكتملة ✓</span><button type="button" class="bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer">واتساب</button></div></td></tr><tr class="hover:bg-goldSpa-50/40 transition"><td class="px-4 py-4 whitespace-nowrap"><p class="font-extrabold text-stone-800">منى عبد الرحمن</p><p class="text-[11px] text-stone-500" dir="ltr" style="text-align:right;">01122334455</p></td><td class="px-4 py-4 "><p class="font-semibold text-stone-700">تنظيف بشرة عميق (هيدرافيشل)</p><p class="text-[10px] font-bold text-goldSpa-600">عرض ولاء</p></td><td class="px-4 py-4 whitespace-nowrap text-stone-700 font-semibold">سارة إبراهيم</td><td class="px-4 py-4 whitespace-nowrap"><span class="bg-creamSpa text-stone-700 text-xs font-bold px-2.5 py-1 rounded-lg border border-[#e7e2d8]">13:30</span></td><td class="px-4 py-3.5 whitespace-nowrap text-xs font-bold line-through text-stone-400">٨٥٠ د.ك</td><td class="px-4 py-4 whitespace-nowrap"><span class="text-[11px] font-bold bg-goldSpa-50 text-goldSpa-600 border border-goldSpa-300/60 px-2 py-0.5 rounded-full">خصم 15%</span></td><td class="px-4 py-3.5 whitespace-nowrap font-black text-emeraldSpa-800">٧٢٣ د.ك</td><td class="px-4 py-4 whitespace-nowrap"><span class="text-xs font-bold px-2.5 py-1 rounded-full border bg-emerald-50 text-emerald-800 border-emerald-200">مكتمل</span></td><td class="px-4 py-4 whitespace-nowrap"><div class="flex items-center justify-center gap-1.5"><span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1.5 rounded-xl border border-emerald-100">مكتملة ✓</span><button type="button" class="bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer">واتساب</button></div></td></tr><tr class="hover:bg-goldSpa-50/40 transition"><td class="px-4 py-4 whitespace-nowrap"><p class="font-extrabold text-stone-800">يوسف خليل</p><p class="text-[11px] text-stone-500" dir="ltr" style="text-align:right;">01233445566</p></td><td class="px-4 py-4 "><p class="font-semibold text-stone-700">مساج علاجي للعضلات</p><p class="text-[10px] font-bold text-goldSpa-600">خدمة مجانية VIP</p></td><td class="px-4 py-4 whitespace-nowrap text-stone-700 font-semibold">كريم حسن</td><td class="px-4 py-4 whitespace-nowrap"><span class="bg-creamSpa text-stone-700 text-xs font-bold px-2.5 py-1 rounded-lg border border-[#e7e2d8]">15:30</span></td><td class="px-4 py-3.5 whitespace-nowrap text-xs font-bold line-through text-stone-400">٧٠٠ د.ك</td><td class="px-4 py-4 whitespace-nowrap"><span class="text-[11px] font-bold bg-violet-50 text-violet-700 border border-violet-200 px-2 py-0.5 rounded-full">مجاني 100%</span></td><td class="px-4 py-3.5 whitespace-nowrap font-black text-emeraldSpa-800">٠ د.ك</td><td class="px-4 py-4 whitespace-nowrap"><span class="text-xs font-bold px-2.5 py-1 rounded-full border bg-sky-50 text-sky-700 border-sky-200">مؤكد</span></td><td class="px-4 py-4 whitespace-nowrap"><div class="flex items-center justify-center gap-1.5"><button type="button" class="bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white text-xs font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer">إتمام الجلسة</button><button type="button" class="bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer">واتساب</button></div></td></tr><tr class="hover:bg-goldSpa-50/40 transition"><td class="px-4 py-4 whitespace-nowrap"><p class="font-extrabold text-stone-800">ندي محمود</p><p class="text-[11px] text-stone-500" dir="ltr" style="text-align:right;">01544556677</p></td><td class="px-4 py-4 "><p class="font-semibold text-stone-700">باقة سبا ملكية كاملة</p><p class="text-[10px] font-bold text-goldSpa-600">عرض نهاية الأسبوع</p></td><td class="px-4 py-4 whitespace-nowrap text-stone-700 font-semibold">سارة إبراهيم</td><td class="px-4 py-4 whitespace-nowrap"><span class="bg-creamSpa text-stone-700 text-xs font-bold px-2.5 py-1 rounded-lg border border-[#e7e2d8]">17:00</span></td><td class="px-4 py-3.5 whitespace-nowrap text-xs font-bold line-through text-stone-400">١٬٤٠٠ د.ك</td><td class="px-4 py-4 whitespace-nowrap"><span class="text-[11px] font-bold bg-goldSpa-50 text-goldSpa-600 border border-goldSpa-300/60 px-2 py-0.5 rounded-full">خصم 20%</span></td><td class="px-4 py-3.5 whitespace-nowrap font-black text-emeraldSpa-800">١٬١٢٠ د.ك</td><td class="px-4 py-4 whitespace-nowrap"><span class="text-xs font-bold px-2.5 py-1 rounded-full border bg-sky-50 text-sky-700 border-sky-200">مؤكد</span></td><td class="px-4 py-4 whitespace-nowrap"><div class="flex items-center justify-center gap-1.5"><button type="button" class="bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white text-xs font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer">إتمام الجلسة</button><button type="button" class="bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer">واتساب</button></div></td></tr><tr class="hover:bg-goldSpa-50/40 transition"><td class="px-4 py-4 whitespace-nowrap"><p class="font-extrabold text-stone-800">عمر فتحي</p><p class="text-[11px] text-stone-500" dir="ltr" style="text-align:right;">01099887766</p></td><td class="px-4 py-4 "><p class="font-semibold text-stone-700">حمام مغربي ملكي</p></td><td class="px-4 py-4 whitespace-nowrap text-stone-700 font-semibold">كريم حسن</td><td class="px-4 py-4 whitespace-nowrap"><span class="bg-creamSpa text-stone-700 text-xs font-bold px-2.5 py-1 rounded-lg border border-[#e7e2d8]">19:00</span></td><td class="px-4 py-3.5 whitespace-nowrap text-xs font-bold text-stone-700">٩٥٠ د.ك</td><td class="px-4 py-4 whitespace-nowrap"><span class="text-[11px] text-stone-400">بدون</span></td><td class="px-4 py-3.5 whitespace-nowrap font-black text-emeraldSpa-800">٩٥٠ د.ك</td><td class="px-4 py-4 whitespace-nowrap"><span class="text-xs font-bold px-2.5 py-1 rounded-full border bg-sky-50 text-sky-700 border-sky-200">مؤكد</span></td><td class="px-4 py-4 whitespace-nowrap"><div class="flex items-center justify-center gap-1.5"><button type="button" class="bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white text-xs font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer">إتمام الجلسة</button><button type="button" class="bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer">واتساب</button></div></td></tr></tbody>
                     </table>
                 </div>
             </div>
@@ -191,7 +193,7 @@
                 <button type="button" class="self-start sm:self-auto bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer shadow-sm">+ إضافة خدمة جديدة</button>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition space-y-3">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition space-y-3">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <span class="text-[11px] font-bold bg-creamSpa text-stone-600 border border-[#e7e2d8] px-2 py-0.5 rounded-full">مساج</span>
@@ -209,7 +211,7 @@
                         <button type="button" class="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">🗑 حذف</button>
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition space-y-3">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition space-y-3">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <span class="text-[11px] font-bold bg-creamSpa text-stone-600 border border-[#e7e2d8] px-2 py-0.5 rounded-full">مساج</span>
@@ -227,7 +229,7 @@
                         <button type="button" class="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">🗑 حذف</button>
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition space-y-3">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition space-y-3">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <span class="text-[11px] font-bold bg-creamSpa text-stone-600 border border-[#e7e2d8] px-2 py-0.5 rounded-full">عناية بالبشرة</span>
@@ -245,7 +247,7 @@
                         <button type="button" class="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">🗑 حذف</button>
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition space-y-3">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition space-y-3">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <span class="text-[11px] font-bold bg-creamSpa text-stone-600 border border-[#e7e2d8] px-2 py-0.5 rounded-full">حمام مغربي</span>
@@ -263,7 +265,7 @@
                         <button type="button" class="flex-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">🗑 حذف</button>
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition space-y-3">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition space-y-3">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <span class="text-[11px] font-bold bg-creamSpa text-stone-600 border border-[#e7e2d8] px-2 py-0.5 rounded-full">باقات VIP</span>
@@ -285,7 +287,7 @@
         </section>
 
         <section id="tab-promotions" class="tab-panel fade-in space-y-6 hidden">
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-[#e7e2d8] space-y-4">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#e7e2d8] space-y-4">
                 <div>
                     <h2 class="text-base sm:text-lg font-extrabold text-emeraldSpa-800 flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-goldSpa-500"></span>
@@ -296,7 +298,7 @@
                 <div>
                     <label class="text-[11px] font-bold text-stone-500 block mb-1.5">اختر الخدمة للمعاينة:</label>
                     <select id="calc-service" onchange="calcDiscount()" class="w-full sm:w-96 bg-creamSpa border border-[#e7e2d8] rounded-xl px-4 py-2.5 text-sm font-bold text-stone-800 focus:outline-none focus:border-goldSpa-400 cursor-pointer">
-                        <option value="٥٠٠">مساج استرخائي باللافندر — ٥٠٠ د.ك</option><option value="٧٠٠">مساج علاجي للعضلات — ٧٠٠ د.ك</option><option value="٨٥٠">تنظيف بشرة عميق (هيدرافيشل) — ٨٥٠ د.ك</option><option value="٩٥٠">حمام مغربي ملكي — ٩٥٠ د.ك</option><option value="١٬٤٠٠">باقة سبا ملكية كاملة — ١٬٤٠٠ د.ك</option>
+                        <option value="500">مساج استرخائي باللافندر — ٥٠٠ د.ك</option><option value="700">مساج علاجي للعضلات — ٧٠٠ د.ك</option><option value="850">تنظيف بشرة عميق (هيدرافيشل) — ٨٥٠ د.ك</option><option value="950">حمام مغربي ملكي — ٩٥٠ د.ك</option><option value="1400">باقة سبا ملكية كاملة — ١٬٤٠٠ د.ك</option>
                     </select>
                 </div>
                 <div class="flex flex-wrap gap-2">
@@ -325,7 +327,7 @@
                 <button type="button" class="self-start sm:self-auto bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer shadow-sm">+ إضافة اشتراك</button>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-[#e7e2d8] space-y-2">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#e7e2d8] space-y-2">
                     <p class="font-extrabold text-stone-800">نورة السالم</p>
                     <p class="text-[11px] text-stone-500">باقة ٥ جلسات · مساج استرخائي</p>
                     <div class="flex items-center justify-between pt-1">
@@ -333,7 +335,7 @@
                         <span class="text-sm font-black text-emeraldSpa-800">٩٠٠ د.ك</span>
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-[#e7e2d8] space-y-2">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#e7e2d8] space-y-2">
                     <p class="font-extrabold text-stone-800">سارة إبراهيم</p>
                     <p class="text-[11px] text-stone-500">عضوية شهرية · كل الخدمات</p>
                     <div class="flex items-center justify-between pt-1">
@@ -341,7 +343,7 @@
                         <span class="text-sm font-black text-emeraldSpa-800">١٬٨٠٠ د.ك</span>
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-[#e7e2d8] space-y-2">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#e7e2d8] space-y-2">
                     <p class="font-extrabold text-stone-800">هيا المطيري</p>
                     <p class="text-[11px] text-stone-500">باقة VIP ١٠ جلسات</p>
                     <div class="flex items-center justify-between pt-1">
@@ -364,7 +366,7 @@
                 
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-[#e7e2d8] space-y-4">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#e7e2d8] space-y-4">
                         <div class="flex items-start justify-between gap-2">
                             <div class="flex items-center gap-3">
                                 <div class="w-12 h-12 rounded-2xl bg-emeraldSpa-800 text-goldSpa-400 font-black text-lg flex items-center justify-center shrink-0">م</div>
@@ -373,11 +375,11 @@
                                         <p class="font-extrabold text-stone-800">محمود علي</p>
                                     </div>
                                     <p class="text-[11px] text-stone-500">أخصائي مساج استرخائي</p>
+                                    <div class="flex items-center gap-1.5 mt-1">
+                                        <div class="text-sm leading-none"><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 text-stone-300">★</span></div>
+                                        <span class="text-[10px] font-bold text-stone-500">4 / 5</span>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="text-left shrink-0">
-                                <div class="text-sm"><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 text-stone-300">★</span></div>
-                                <p class="text-[11px] text-stone-500">4 / 5</p>
                             </div>
                         </div>
                         <div class="space-y-1.5">
@@ -387,13 +389,13 @@
                             </div>
                             <div class="h-2 bg-creamSpa rounded-full overflow-hidden"><div class="h-full bg-gradient-to-l from-goldSpa-400 to-goldSpa-600" style="width:46%"></div></div>
                         </div>
-                        <div class="grid grid-cols-3 gap-2 text-center">
-                            <div class="bg-creamSpa rounded-xl py-2"><p class="text-[10px] text-stone-500 font-bold">العمولة</p><p class="text-sm font-black text-stone-800">15%</p></div>
-                            <div class="bg-creamSpa rounded-xl py-2"><p class="text-[10px] text-stone-500 font-bold">الجلسات</p><p class="text-sm font-black text-stone-800">1</p></div>
-                            <div class="bg-emeraldSpa-50 rounded-xl py-2"><p class="text-[10px] text-emeraldSpa-800 font-bold">المكتسب</p><p class="text-sm font-black text-emeraldSpa-800">٨٣ د.ك</p></div>
+                        <div class="grid grid-cols-3 divide-x divide-x-reverse divide-[#e7e2d8] border border-[#e7e2d8] rounded-xl overflow-hidden text-center bg-creamSpa">
+                            <div class="py-2.5"><p class="text-[10px] text-stone-500 font-bold">العمولة</p><p class="text-sm font-black text-stone-800">15%</p></div>
+                            <div class="py-2.5"><p class="text-[10px] text-stone-500 font-bold">الجلسات</p><p class="text-sm font-black text-stone-800">1</p></div>
+                            <div class="py-2.5 bg-emeraldSpa-50"><p class="text-[10px] text-emeraldSpa-800 font-bold">المكتسب</p><p class="text-sm font-black text-emeraldSpa-800">٨٣ د.ك</p></div>
                         </div>
                     </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-[#e7e2d8] space-y-4">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#e7e2d8] space-y-4">
                         <div class="flex items-start justify-between gap-2">
                             <div class="flex items-center gap-3">
                                 <div class="w-12 h-12 rounded-2xl bg-emeraldSpa-800 text-goldSpa-400 font-black text-lg flex items-center justify-center shrink-0">ك</div>
@@ -402,11 +404,11 @@
                                         <p class="font-extrabold text-stone-800">كريم حسن</p>
                                     </div>
                                     <p class="text-[11px] text-stone-500">أخصائي مساج علاجي</p>
+                                    <div class="flex items-center gap-1.5 mt-1">
+                                        <div class="text-sm leading-none"><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span></div>
+                                        <span class="text-[10px] font-bold text-stone-500">5 / 5</span>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="text-left shrink-0">
-                                <div class="text-sm"><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span></div>
-                                <p class="text-[11px] text-stone-500">5 / 5</p>
                             </div>
                         </div>
                         <div class="space-y-1.5">
@@ -416,13 +418,13 @@
                             </div>
                             <div class="h-2 bg-creamSpa rounded-full overflow-hidden"><div class="h-full bg-gradient-to-l from-goldSpa-400 to-goldSpa-600" style="width:0%"></div></div>
                         </div>
-                        <div class="grid grid-cols-3 gap-2 text-center">
-                            <div class="bg-creamSpa rounded-xl py-2"><p class="text-[10px] text-stone-500 font-bold">العمولة</p><p class="text-sm font-black text-stone-800">20%</p></div>
-                            <div class="bg-creamSpa rounded-xl py-2"><p class="text-[10px] text-stone-500 font-bold">الجلسات</p><p class="text-sm font-black text-stone-800">0</p></div>
-                            <div class="bg-emeraldSpa-50 rounded-xl py-2"><p class="text-[10px] text-emeraldSpa-800 font-bold">المكتسب</p><p class="text-sm font-black text-emeraldSpa-800">٠ د.ك</p></div>
+                        <div class="grid grid-cols-3 divide-x divide-x-reverse divide-[#e7e2d8] border border-[#e7e2d8] rounded-xl overflow-hidden text-center bg-creamSpa">
+                            <div class="py-2.5"><p class="text-[10px] text-stone-500 font-bold">العمولة</p><p class="text-sm font-black text-stone-800">20%</p></div>
+                            <div class="py-2.5"><p class="text-[10px] text-stone-500 font-bold">الجلسات</p><p class="text-sm font-black text-stone-800">0</p></div>
+                            <div class="py-2.5 bg-emeraldSpa-50"><p class="text-[10px] text-emeraldSpa-800 font-bold">المكتسب</p><p class="text-sm font-black text-emeraldSpa-800">٠ د.ك</p></div>
                         </div>
                     </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-[#e7e2d8] space-y-4">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#e7e2d8] space-y-4">
                         <div class="flex items-start justify-between gap-2">
                             <div class="flex items-center gap-3">
                                 <div class="w-12 h-12 rounded-2xl bg-emeraldSpa-800 text-goldSpa-400 font-black text-lg flex items-center justify-center shrink-0">س</div>
@@ -431,11 +433,11 @@
                                         <p class="font-extrabold text-stone-800">سارة إبراهيم</p>
                                     </div>
                                     <p class="text-[11px] text-stone-500">خبيرة تجميل وعناية</p>
+                                    <div class="flex items-center gap-1.5 mt-1">
+                                        <div class="text-sm leading-none"><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span></div>
+                                        <span class="text-[10px] font-bold text-stone-500">5 / 5</span>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="text-left shrink-0">
-                                <div class="text-sm"><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span></div>
-                                <p class="text-[11px] text-stone-500">5 / 5</p>
                             </div>
                         </div>
                         <div class="space-y-1.5">
@@ -445,13 +447,13 @@
                             </div>
                             <div class="h-2 bg-creamSpa rounded-full overflow-hidden"><div class="h-full bg-gradient-to-l from-goldSpa-400 to-goldSpa-600" style="width:0%"></div></div>
                         </div>
-                        <div class="grid grid-cols-3 gap-2 text-center">
-                            <div class="bg-creamSpa rounded-xl py-2"><p class="text-[10px] text-stone-500 font-bold">العمولة</p><p class="text-sm font-black text-stone-800">18%</p></div>
-                            <div class="bg-creamSpa rounded-xl py-2"><p class="text-[10px] text-stone-500 font-bold">الجلسات</p><p class="text-sm font-black text-stone-800">0</p></div>
-                            <div class="bg-emeraldSpa-50 rounded-xl py-2"><p class="text-[10px] text-emeraldSpa-800 font-bold">المكتسب</p><p class="text-sm font-black text-emeraldSpa-800">٠ د.ك</p></div>
+                        <div class="grid grid-cols-3 divide-x divide-x-reverse divide-[#e7e2d8] border border-[#e7e2d8] rounded-xl overflow-hidden text-center bg-creamSpa">
+                            <div class="py-2.5"><p class="text-[10px] text-stone-500 font-bold">العمولة</p><p class="text-sm font-black text-stone-800">18%</p></div>
+                            <div class="py-2.5"><p class="text-[10px] text-stone-500 font-bold">الجلسات</p><p class="text-sm font-black text-stone-800">0</p></div>
+                            <div class="py-2.5 bg-emeraldSpa-50"><p class="text-[10px] text-emeraldSpa-800 font-bold">المكتسب</p><p class="text-sm font-black text-emeraldSpa-800">٠ د.ك</p></div>
                         </div>
                     </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-[#e7e2d8] space-y-4">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#e7e2d8] space-y-4">
                         <div class="flex items-start justify-between gap-2">
                             <div class="flex items-center gap-3">
                                 <div class="w-12 h-12 rounded-2xl bg-emeraldSpa-800 text-goldSpa-400 font-black text-lg flex items-center justify-center shrink-0">أ</div>
@@ -460,11 +462,11 @@
                                         <p class="font-extrabold text-stone-800">أحمد سامح</p><span class="text-[10px] font-bold bg-goldSpa-50 text-goldSpa-600 border border-goldSpa-300/60 px-2 py-0.5 rounded-full">٥% تقاني</span>
                                     </div>
                                     <p class="text-[11px] text-stone-500">موظف الاستقبال (Reception)</p>
+                                    <div class="flex items-center gap-1.5 mt-1">
+                                        <div class="text-sm leading-none"><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span></div>
+                                        <span class="text-[10px] font-bold text-stone-500">5 / 5</span>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="text-left shrink-0">
-                                <div class="text-sm"><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span><span class="star-btn text-goldSpa-500 ">★</span></div>
-                                <p class="text-[11px] text-stone-500">5 / 5</p>
                             </div>
                         </div>
                         <div class="space-y-1.5">
@@ -474,10 +476,10 @@
                             </div>
                             <div class="h-2 bg-creamSpa rounded-full overflow-hidden"><div class="h-full bg-gradient-to-l from-goldSpa-400 to-goldSpa-600" style="width:0%"></div></div>
                         </div>
-                        <div class="grid grid-cols-3 gap-2 text-center">
-                            <div class="bg-creamSpa rounded-xl py-2"><p class="text-[10px] text-stone-500 font-bold">العمولة</p><p class="text-sm font-black text-stone-800">5%</p></div>
-                            <div class="bg-creamSpa rounded-xl py-2"><p class="text-[10px] text-stone-500 font-bold">الجلسات</p><p class="text-sm font-black text-stone-800">0</p></div>
-                            <div class="bg-emeraldSpa-50 rounded-xl py-2"><p class="text-[10px] text-emeraldSpa-800 font-bold">المكتسب</p><p class="text-sm font-black text-emeraldSpa-800">٠ د.ك</p></div>
+                        <div class="grid grid-cols-3 divide-x divide-x-reverse divide-[#e7e2d8] border border-[#e7e2d8] rounded-xl overflow-hidden text-center bg-creamSpa">
+                            <div class="py-2.5"><p class="text-[10px] text-stone-500 font-bold">العمولة</p><p class="text-sm font-black text-stone-800">5%</p></div>
+                            <div class="py-2.5"><p class="text-[10px] text-stone-500 font-bold">الجلسات</p><p class="text-sm font-black text-stone-800">0</p></div>
+                            <div class="py-2.5 bg-emeraldSpa-50"><p class="text-[10px] text-emeraldSpa-800 font-bold">المكتسب</p><p class="text-sm font-black text-emeraldSpa-800">٠ د.ك</p></div>
                         </div>
                     </div>
             </div>
@@ -504,10 +506,8 @@
                             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">متوفر</span>
                         </div>
                         <div class="space-y-2">
-                            <div class="flex items-baseline justify-between">
-                                <span class="text-[11px] font-bold text-stone-500">الرصيد</span>
-                                <p class="text-2xl font-black text-emeraldSpa-800">180 <span class="text-xs font-bold text-stone-500">مل</span></p>
-                            </div>
+                            <p class="text-[11px] font-bold text-stone-500">الرصيد: 180 مل</p>
+                            <p class="text-3xl font-black text-emeraldSpa-800">180 <span class="text-xs font-bold text-stone-500">مل</span></p>
                             <div class="h-2 bg-creamSpa rounded-full overflow-hidden"><div class="h-full bg-emeraldSpa-800" style="width:80%"></div></div>
                         </div>
                         <button type="button" class="w-full bg-creamSpa hover:bg-goldSpa-50 text-stone-700 border border-[#e7e2d8] text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">+ إعادة تعبئة (150+)</button>
@@ -521,10 +521,8 @@
                             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">منخفض</span>
                         </div>
                         <div class="space-y-2">
-                            <div class="flex items-baseline justify-between">
-                                <span class="text-[11px] font-bold text-stone-500">الرصيد</span>
-                                <p class="text-2xl font-black text-rose-600">65 <span class="text-xs font-bold text-stone-500">جرام</span></p>
-                            </div>
+                            <p class="text-[11px] font-bold text-stone-500">الرصيد: 65 جرام</p>
+                            <p class="text-3xl font-black text-rose-600">65 <span class="text-xs font-bold text-stone-500">جرام</span></p>
                             <div class="h-2 bg-creamSpa rounded-full overflow-hidden"><div class="h-full bg-rose-500" style="width:30%"></div></div>
                         </div>
                         <button type="button" class="w-full bg-creamSpa hover:bg-goldSpa-50 text-stone-700 border border-[#e7e2d8] text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">+ إعادة تعبئة (150+)</button>
@@ -538,10 +536,8 @@
                             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">متوفر</span>
                         </div>
                         <div class="space-y-2">
-                            <div class="flex items-baseline justify-between">
-                                <span class="text-[11px] font-bold text-stone-500">الرصيد</span>
-                                <p class="text-2xl font-black text-emeraldSpa-800">16 <span class="text-xs font-bold text-stone-500">قطعة</span></p>
-                            </div>
+                            <p class="text-[11px] font-bold text-stone-500">الرصيد: 16 قطعة</p>
+                            <p class="text-3xl font-black text-emeraldSpa-800">16 <span class="text-xs font-bold text-stone-500">قطعة</span></p>
                             <div class="h-2 bg-creamSpa rounded-full overflow-hidden"><div class="h-full bg-emeraldSpa-800" style="width:70%"></div></div>
                         </div>
                         <button type="button" class="w-full bg-creamSpa hover:bg-goldSpa-50 text-stone-700 border border-[#e7e2d8] text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">+ إعادة تعبئة (150+)</button>
@@ -555,10 +551,8 @@
                             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">متوفر</span>
                         </div>
                         <div class="space-y-2">
-                            <div class="flex items-baseline justify-between">
-                                <span class="text-[11px] font-bold text-stone-500">الرصيد</span>
-                                <p class="text-2xl font-black text-emeraldSpa-800">220 <span class="text-xs font-bold text-stone-500">جرام</span></p>
-                            </div>
+                            <p class="text-[11px] font-bold text-stone-500">الرصيد: 220 جرام</p>
+                            <p class="text-3xl font-black text-emeraldSpa-800">220 <span class="text-xs font-bold text-stone-500">جرام</span></p>
                             <div class="h-2 bg-creamSpa rounded-full overflow-hidden"><div class="h-full bg-emeraldSpa-800" style="width:90%"></div></div>
                         </div>
                         <button type="button" class="w-full bg-creamSpa hover:bg-goldSpa-50 text-stone-700 border border-[#e7e2d8] text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">+ إعادة تعبئة (150+)</button>
@@ -572,10 +566,8 @@
                             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">منخفض</span>
                         </div>
                         <div class="space-y-2">
-                            <div class="flex items-baseline justify-between">
-                                <span class="text-[11px] font-bold text-stone-500">الرصيد</span>
-                                <p class="text-2xl font-black text-rose-600">35 <span class="text-xs font-bold text-stone-500">مل</span></p>
-                            </div>
+                            <p class="text-[11px] font-bold text-stone-500">الرصيد: 35 مل</p>
+                            <p class="text-3xl font-black text-rose-600">35 <span class="text-xs font-bold text-stone-500">مل</span></p>
                             <div class="h-2 bg-creamSpa rounded-full overflow-hidden"><div class="h-full bg-rose-500" style="width:22%"></div></div>
                         </div>
                         <button type="button" class="w-full bg-creamSpa hover:bg-goldSpa-50 text-stone-700 border border-[#e7e2d8] text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">+ إعادة تعبئة (150+)</button>
@@ -586,15 +578,15 @@
         <section id="tab-report" class="tab-panel fade-in space-y-4 hidden">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <div class="bg-white rounded-2xl shadow-sm border border-[#e7e2d8] overflow-hidden">
-                    <div class="bg-emeraldSpa-800 text-white px-5 py-4 flex items-center justify-between gap-3">
+                    <div class="bg-white border-b border-[#e7e2d8] px-5 py-4 flex items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 rounded-xl bg-goldSpa-500 text-emeraldSpa-950 font-black flex items-center justify-center shrink-0">م</div>
                             <div>
-                                <p class="font-extrabold text-sm">مدير / صاحب الصالون</p>
-                                <p class="text-[11px] text-emerald-100/80">ملخص واتساب اليومي الجاهز</p>
+                                <p class="font-extrabold text-sm text-stone-800">مدير / صاحب الصالون</p>
+                                <p class="text-[11px] text-stone-500">ملخص واتساب اليومي الجاهز</p>
                             </div>
                         </div>
-                        <span class="text-[10px] font-bold bg-emeraldSpa-950/60 border border-goldSpa-400/40 text-goldSpa-300 px-2.5 py-1 rounded-full">مباشر</span>
+                        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">مباشر</span>
                     </div>
                     <div class="wa-bg p-4 sm:p-5 space-y-3">
                         <div class="bg-white rounded-xl p-4 shadow-sm border border-[#e7e2d8]">
@@ -620,7 +612,7 @@
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-[#e7e2d8] space-y-3">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-[#e7e2d8] space-y-3">
                     <div class="flex items-center justify-between">
                         <h2 class="text-base sm:text-lg font-extrabold text-emeraldSpa-800 flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-goldSpa-500"></span>
@@ -706,4 +698,4 @@ document.addEventListener('DOMContentLoaded', ()=>{
   if(first) setPct(20, first);
   calcDiscount();
 });
-                                                                                                                                                                                                                           </script>
+</script>

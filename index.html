@@ -1,0 +1,274 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محمد — نظام المواعيد</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--ink:#241f1a;--muted:#8b8175;--line:#e6dfd4;--bg:#f6f2ec;--card:#fff;
+    --ok-bg:#e8f1ea;--ok-fg:#2f6b45;--warn-bg:#fdf0dd;--warn-fg:#96601a;
+    --bad-bg:#fbe6e4;--bad-fg:#9b3a30;--info-bg:#e9eef6;--info-fg:#35507a}
+  html,body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+  .mark{font-size:30px;font-weight:700;letter-spacing:-.5px;line-height:1}
+  .bsub{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .pill{font-size:12px;color:#6b6257;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 12px}
+  .banner{background:var(--ink);color:#f6f2ec;border-radius:14px;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .banner b{font-size:15.5px}
+  .banner span{font-size:12.5px;color:#d9d2c7}
+  .banner .cta{background:#f6f2ec;color:#241f1a;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+  nav{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;margin-bottom:14px;-webkit-overflow-scrolling:touch}
+  nav button{flex:0 0 auto;font-family:inherit;font-size:13px;font-weight:600;color:#6b6257;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer}
+  nav button[aria-selected="true"]{background:var(--ink);color:#f6f2ec;border-color:var(--ink)}
+  h1{font-size:21px;font-weight:700;margin-bottom:5px}
+  .sub{font-size:12.5px;color:#6b6257;margin-bottom:16px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:14px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+  .kpi .l{font-size:11.5px;color:var(--muted);margin-bottom:6px}
+  .kpi .v{font-size:20px;font-weight:700;letter-spacing:-.3px}
+  .kpi .v small{font-size:11.5px;font-weight:500;color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:600px}
+  th{font-size:11.5px;color:var(--muted);font-weight:600;text-align:right;padding:11px 14px;background:#fbf8f3;border-bottom:1px solid #efe9df;white-space:nowrap}
+  td{font-size:13px;padding:12px 14px;border-bottom:1px solid #f4efe7;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .chip{display:inline-block;font-size:11px;padding:4px 9px;border-radius:999px;font-weight:600;white-space:nowrap}
+  .ok{background:var(--ok-bg);color:var(--ok-fg)}.warn{background:var(--warn-bg);color:var(--warn-fg)}
+  .bad{background:var(--bad-bg);color:var(--bad-fg)}.info{background:var(--info-bg);color:var(--info-fg)}
+  .num{font-variant-numeric:tabular-nums}
+  .note{margin-top:13px;font-size:12px;color:var(--muted)}.note b{color:#4a423a;font-weight:600}
+  .grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .box h3{font-size:13.5px;margin-bottom:12px}
+  .calc label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}
+  .calc select{width:100%;font-family:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);margin-bottom:12px}
+  .calc .row{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-top:1px dashed #efe9df}
+  .calc .row b{font-size:15px}
+  .bar{height:7px;background:#efe9df;border-radius:999px;overflow:hidden;min-width:90px}
+  .bar i{display:block;height:100%;background:#2f6b45}
+  footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .wa{display:inline-flex;align-items:center;gap:9px;background:#1f7a4d;color:#fff;text-decoration:none;font-size:14px;font-weight:700;border-radius:11px;padding:13px 20px}
+  .wa svg{width:19px;height:19px;fill:#fff}
+  .fine{font-size:12px;color:var(--muted)}
+  .panel[hidden]{display:none}
+  @media (max-width:820px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .grid2{grid-template-columns:1fr}
+    .mark{font-size:25px}h1{font-size:18px}
+    .wrap{padding:14px 12px 32px}
+    footer{flex-direction:column;align-items:stretch}.wa{justify-content:center}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><div class="mark">محمد</div><div class="bsub">نظام واتساب للمواعيد</div></div>
+    <div class="pill">مركز الياسمين للعناية · السالمية</div>
+  </header>
+
+  <div class="banner">
+    <div><b>تجربة مجانية ١٠ أيام — بعدها اشتراك شهري</b><br><span>مفيش دفع ولا بطاقة في التجربة.</span></div>
+    <a class="cta" href="#tabs">جرّب الشاشات</a>
+  </div>
+
+  <nav id="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-t="b">جدول الحجوزات</button>
+    <button role="tab" aria-selected="false" data-t="s">الخدمات والأسعار</button>
+    <button role="tab" aria-selected="false" data-t="p">الاشتراكات والعروض</button>
+    <button role="tab" aria-selected="false" data-t="t">الفريق والأداء</button>
+    <button role="tab" aria-selected="false" data-t="i">المخزون الذكي</button>
+    <button role="tab" aria-selected="false" data-t="r">التقرير اليومي</button>
+  </nav>
+
+  <section class="panel" id="p-b" role="tabpanel">
+    <h1>جدول الحجوزات</h1>
+    <p class="sub">الأربعاء ١٧ ديسمبر — تذكير واتساب قبل الميعاد بساعتين، وعربون يثبت الحجز.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="l">حجوزات اليوم</div><div class="v">١٤</div></div>
+      <div class="kpi"><div class="l">عرابين محصّلة</div><div class="v num">55.000 <small>د.ك</small></div></div>
+      <div class="kpi"><div class="l">تذكيرات اتقرت</div><div class="v">١٢</div></div>
+      <div class="kpi"><div class="l">لم يحضر</div><div class="v">١</div></div>
+    </div>
+    <div class="card scroll"><table>
+      <tr><th>الوقت</th><th>العميلة</th><th>الخدمة</th><th>السعر</th><th>الأخصائية</th><th>العربون</th><th>الحالة</th></tr>
+      <tr><td class="num">١٠:٠٠ ص</td><td>نورة العتيبي</td><td>مساج استرخائي · ٦٠ د</td><td class="num">25.000</td><td>فاطمة</td><td><span class="chip ok">5.000</span></td><td><span class="chip ok">خلصت</span></td></tr>
+      <tr><td class="num">١٠:٣٠ ص</td><td>سارة الحربي</td><td>حمام مغربي · ٩٠ د</td><td class="num">45.000</td><td>نورا</td><td><span class="chip ok">10.000</span></td><td><span class="chip ok">خلصت</span></td></tr>
+      <tr><td class="num">١١:٠٠ ص</td><td>منى السالم</td><td>عناية بالوجه · ٤٥ د</td><td class="num">22.000</td><td>هدى</td><td><span class="chip ok">5.000</span></td><td><span class="chip ok">خلصت</span></td></tr>
+      <tr><td class="num">١١:٣٠ ص</td><td>لطيفة الأنصاري</td><td>مساج بالأحجار · ٧٥ د</td><td class="num">35.000</td><td>فاطمة</td><td><span class="chip ok">10.000</span></td><td><span class="chip ok">خلصت</span></td></tr>
+      <tr><td class="num">١٢:٠٠ م</td><td>هيا المطيري</td><td>مساج علاجي · ٦٠ د</td><td class="num">30.000</td><td>نورا</td><td><span class="chip ok">5.000</span></td><td><span class="chip ok">خلصت</span></td></tr>
+      <tr><td class="num">١٢:٤٥ م</td><td>دانة العلي</td><td>مساج استرخائي · ٦٠ د</td><td class="num">25.000</td><td>هدى</td><td><span class="chip ok">5.000</span></td><td><span class="chip ok">خلصت</span></td></tr>
+      <tr><td class="num">١:٣٠ م</td><td>شهد الرشيد</td><td>بديكير ومناكير · ٤٥ د</td><td class="num">15.000</td><td>ريم</td><td><span class="chip warn">بدون</span></td><td><span class="chip ok">خلصت</span></td></tr>
+      <tr><td class="num">٢:٠٠ م</td><td>أمل الكندري</td><td>حمام مغربي · ٩٠ د</td><td class="num">45.000</td><td>فاطمة</td><td><span class="chip ok">10.000</span></td><td><span class="chip ok">خلصت</span></td></tr>
+      <tr><td class="num">٢:٤٥ م</td><td>جواهر السبيعي</td><td>مساج استرخائي · ٦٠ د</td><td class="num">25.000</td><td>نورا</td><td><span class="chip ok">5.000</span></td><td><span class="chip ok">خلصت</span></td></tr>
+      <tr><td class="num">٣:٣٠ م</td><td>فجر العنزي</td><td>عناية بالوجه · ٤٥ د</td><td class="num">22.000</td><td>هدى</td><td><span class="chip warn">بدون</span></td><td><span class="chip bad">لم يحضر</span></td></tr>
+      <tr><td class="num">٤:٠٠ م</td><td>رزان الفهد</td><td>مساج بالأحجار · ٧٥ د</td><td class="num">35.000</td><td>فاطمة</td><td><span class="chip ok">10.000</span></td><td><span class="chip info">جاي</span></td></tr>
+      <tr><td class="num">٥:٠٠ م</td><td>عبير الشمري</td><td>مساج علاجي · ٦٠ د</td><td class="num">30.000</td><td>نورا</td><td><span class="chip ok">5.000</span></td><td><span class="chip info">جاي</span></td></tr>
+      <tr><td class="num">٦:٠٠ م</td><td>مشاعل الدوسري</td><td>بديكير ومناكير · ٤٥ د</td><td class="num">15.000</td><td>ريم</td><td><span class="chip warn">بدون</span></td><td><span class="chip info">جاي</span></td></tr>
+      <tr><td class="num">٧:٠٠ م</td><td>غدير المطوع</td><td>مساج استرخائي · ٦٠ د</td><td class="num">25.000</td><td>فاطمة</td><td><span class="chip warn">بدون</span></td><td><span class="chip info">في الانتظار</span></td></tr>
+    </table></div>
+    <div class="note"><b>الفراغ اللي بعده:</b> ٣:٣٠ م فضى بسبب الغياب — النظام بعت عرض على الواتساب لـ ٦ عميلات من نفس الخدمة.</div>
+  </section>
+
+  <section class="panel" id="p-s" role="tabpanel" hidden>
+    <h1>الخدمات والأسعار</h1>
+    <p class="sub">كل خدمة بمدةها وسعرها بالدينار الكويتي — والحاسبة تحت بتحسب الخصم قبل ما تحجز.</p>
+    <div class="grid2">
+      <div class="card scroll"><table>
+        <tr><th>الخدمة</th><th>المدة</th><th>السعر</th><th>حجوزات الشهر</th></tr>
+        <tr><td>مساج استرخائي</td><td class="num">٦٠ د</td><td class="num">25.000</td><td class="num">٨٤</td></tr>
+        <tr><td>حمام مغربي</td><td class="num">٩٠ د</td><td class="num">45.000</td><td class="num">٥١</td></tr>
+        <tr><td>مساج بالأحجار</td><td class="num">٧٥ د</td><td class="num">35.000</td><td class="num">٣٨</td></tr>
+        <tr><td>مساج علاجي</td><td class="num">٦٠ د</td><td class="num">30.000</td><td class="num">٢٩</td></tr>
+        <tr><td>عناية بالوجه</td><td class="num">٤٥ د</td><td class="num">22.000</td><td class="num">٤٢</td></tr>
+        <tr><td>بديكير ومناكير</td><td class="num">٤٥ د</td><td class="num">15.000</td><td class="num">٣٦</td></tr>
+      </table></div>
+      <div class="box calc">
+        <h3>حاسبة الخصم</h3>
+        <label>الخدمة</label>
+        <select id="svc">
+          <option value="25">مساج استرخائي — 25.000 د.ك</option>
+          <option value="45">حمام مغربي — 45.000 د.ك</option>
+          <option value="35">مساج بالأحجار — 35.000 د.ك</option>
+          <option value="30">مساج علاجي — 30.000 د.ك</option>
+          <option value="22">عناية بالوجه — 22.000 د.ك</option>
+          <option value="15">بديكير ومناكير — 15.000 د.ك</option>
+        </select>
+        <label>الخصم</label>
+        <select id="disc">
+          <option value="0">بدون خصم</option>
+          <option value="10">١٠٪</option>
+          <option value="15">١٥٪</option>
+          <option value="20">٢٠٪</option>
+        </select>
+        <div class="row"><span>السعر</span><span class="num" id="o-price">25.000 د.ك</span></div>
+        <div class="row"><span>قيمة الخصم</span><span class="num" id="o-off">0.000 د.ك</span></div>
+        <div class="row"><b>الإجمالي</b><b class="num" id="o-total">25.000 د.ك</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-p" role="tabpanel" hidden>
+    <h1>الاشتراكات والعروض</h1>
+    <p class="sub">رصيد كل اشتراك واضح، والعروض بتتطبق لوحدها على الحجز.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="l">اشتراكات نشطة</div><div class="v">٦٨</div></div>
+      <div class="kpi"><div class="l">قربت تخلص</div><div class="v">٩</div></div>
+      <div class="kpi"><div class="l">تجديدات الشهر</div><div class="v num">1,860.000 <small>د.ك</small></div></div>
+      <div class="kpi"><div class="l">نقاط مستخدمة</div><div class="v">٤,٢٠٠</div></div>
+    </div>
+    <div class="card scroll"><table>
+      <tr><th>العميلة</th><th>الاشتراك</th><th>خلصت</th><th>فاضل</th><th>النقاط</th><th>الحالة</th></tr>
+      <tr><td>نورة العتيبي</td><td>باقة ٥ جلسات</td><td class="num">٢</td><td class="num">٣</td><td class="num">١٢٠</td><td><span class="chip ok">نشط</span></td></tr>
+      <tr><td>سارة الحربي</td><td>عضوية شهرية</td><td class="num">—</td><td>١٢ يوم</td><td class="num">٣٤٠</td><td><span class="chip ok">نشط</span></td></tr>
+      <tr><td>منى السالم</td><td>باقة ١٠ جلسات</td><td class="num">٧</td><td class="num">٣</td><td class="num">٧٥</td><td><span class="chip warn">قرب يخلص</span></td></tr>
+      <tr><td>لطيفة الأنصاري</td><td>باقة ٥ جلسات</td><td class="num">٤</td><td class="num">١</td><td class="num">٦٠</td><td><span class="chip warn">قرب يخلص</span></td></tr>
+      <tr><td>هيا المطيري</td><td>باقة ٥ جلسات</td><td class="num">٥</td><td class="num">٠</td><td class="num">١٤٥</td><td><span class="chip bad">خلص</span></td></tr>
+    </table></div>
+    <div class="note"><b>العروض الشغالة:</b> حمام مغربي + مساج استرخائي بـ 60.000 بدل 70.000 · خصم ١٥٪ لأول زيارة · اللي بتيجي مع صاحبتها تاخد جلسة نص السعر.</div>
+  </section>
+
+  <section class="panel" id="p-t" role="tabpanel" hidden>
+    <h1>الفريق والأداء</h1>
+    <p class="sub">جلسات كل أخصائية، عمولتها، وتارجت الشهر — بيتحسب أول ما الجلسة تتقفل.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="l">جلسات مكتملة اليوم</div><div class="v">٩</div></div>
+      <div class="kpi"><div class="l">إيراد الجلسات</div><div class="v num">267.000 <small>د.ك</small></div></div>
+      <div class="kpi"><div class="l">إجمالي العمولات</div><div class="v num">38.190 <small>د.ك</small></div></div>
+      <div class="kpi"><div class="l">متوسط الجلسة</div><div class="v num">29.667 <small>د.ك</small></div></div>
+    </div>
+    <div class="card scroll"><table>
+      <tr><th>الأخصائية</th><th>جلسات اليوم</th><th>إيراد اليوم</th><th>العمولة</th><th>مستحقات اليوم</th><th>تارجت الشهر</th></tr>
+      <tr><td>فاطمة</td><td class="num">٣</td><td class="num">105.000</td><td class="num">١٥٪</td><td class="num">15.750</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bar"><i style="width:74%"></i></div><span class="num">74٪</span></div></td></tr>
+      <tr><td>نورا</td><td class="num">٣</td><td class="num">100.000</td><td class="num">١٥٪</td><td class="num">15.000</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bar"><i style="width:61%"></i></div><span class="num">61٪</span></div></td></tr>
+      <tr><td>هدى</td><td class="num">٢</td><td class="num">47.000</td><td class="num">١٢٪</td><td class="num">5.640</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bar"><i style="width:48%"></i></div><span class="num">48٪</span></div></td></tr>
+      <tr><td>ريم</td><td class="num">١</td><td class="num">15.000</td><td class="num">١٢٪</td><td class="num">1.800</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bar"><i style="width:39%"></i></div><span class="num">39٪</span></div></td></tr>
+    </table></div>
+    <div class="note"><b>المجموع:</b> 105.000 + 100.000 + 47.000 + 15.000 = 267.000 د.ك · العمولات 38.190 د.ك.</div>
+  </section>
+
+  <section class="panel" id="p-i" role="tabpanel" hidden>
+    <h1>المخزون الذكي</h1>
+    <p class="sub">كل جلسة تتقفل، الأصناف المستخدمة بتتخصم لوحدها، وتنبيه قبل ما الصنف يخلص.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="l">أصناف تحت الحد</div><div class="v">٣</div></div>
+      <div class="kpi"><div class="l">أصناف خلصت</div><div class="v">١</div></div>
+      <div class="kpi"><div class="l">قيمة المخزون</div><div class="v num">1,240.000 <small>د.ك</small></div></div>
+      <div class="kpi"><div class="l">خصومات اليوم</div><div class="v">٤١</div></div>
+    </div>
+    <div class="card scroll"><table>
+      <tr><th>الصنف</th><th>الرصيد</th><th>الحد الأدنى</th><th>الحالة</th><th>آخر خصم</th></tr>
+      <tr><td>زيت مساج لافندر</td><td class="num">٦</td><td class="num">١٠</td><td><span class="chip warn">قرب يخلص</span></td><td>جلسة ١٢٤٠ · ١١:٤٠ ص</td></tr>
+      <tr><td>فوط بيضاء</td><td class="num">١٨</td><td class="num">٣٠</td><td><span class="chip warn">قرب يخلص</span></td><td>جلسة ١٢٤١ · ١٢:١٥ م</td></tr>
+      <tr><td>صابون مغربي</td><td class="num">٠</td><td class="num">٦</td><td><span class="chip bad">خلص</span></td><td>جلسة ١٢٣٩ · ١٠:٣٠ ص</td></tr>
+      <tr><td>كريم مرطب للوجه</td><td class="num">٢٤</td><td class="num">٨</td><td><span class="chip ok">طبيعي</span></td><td>جلسة ١٢٣٨ · ٩:٥٠ ص</td></tr>
+      <tr><td>زيت أرغان</td><td class="num">٤١</td><td class="num">١٢</td><td><span class="chip ok">طبيعي</span></td><td>جلسة ١٢٣٧ · ٩:٢٠ ص</td></tr>
+    </table></div>
+    <div class="note"><b>تنبيه:</b> زيت مساج لافندر فاضل منه ٦ بس — يكفي ٣ جلسات.</div>
+  </section>
+
+  <section class="panel" id="p-r" role="tabpanel" hidden>
+    <h1>التقرير اليومي وواتساب</h1>
+    <p class="sub">رسالة واحدة على واتساب المدير آخر اليوم: الإيراد، الكاش، الفيزا، وأكتر خدمة اتطلبت.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="l">إيراد اليوم</div><div class="v num">267.000 <small>د.ك</small></div></div>
+      <div class="kpi"><div class="l">كاش</div><div class="v num">165.000 <small>د.ك</small></div></div>
+      <div class="kpi"><div class="l">فيزا / كي نت</div><div class="v num">102.000 <small>د.ك</small></div></div>
+      <div class="kpi"><div class="l">جلسات · حضور</div><div class="v">٩ · ٩٠٪</div></div>
+    </div>
+    <div class="grid2">
+      <div class="card scroll"><table>
+        <tr><th>أكتر خدمة اتطلبت</th><th>جلسات</th><th>قيمتها</th></tr>
+        <tr><td>مساج استرخائي · ٦٠ د</td><td class="num">٣</td><td class="num">75.000</td></tr>
+        <tr><td>حمام مغربي · ٩٠ د</td><td class="num">٢</td><td class="num">90.000</td></tr>
+        <tr><td>مساج بالأحجار · ٧٥ د</td><td class="num">١</td><td class="num">35.000</td></tr>
+        <tr><td>مساج علاجي · ٦٠ د</td><td class="num">١</td><td class="num">30.000</td></tr>
+        <tr><td>عناية بالوجه · ٤٥ د</td><td class="num">١</td><td class="num">22.000</td></tr>
+        <tr><td>بديكير ومناكير · ٤٥ د</td><td class="num">١</td><td class="num">15.000</td></tr>
+      </table></div>
+      <div class="box">
+        <h3>الرسالة اللي بتوصل على واتساب</h3>
+        <div style="font-size:12.5px;line-height:2;color:#4a423a;background:#fbf8f3;border:1px solid var(--line);border-radius:10px;padding:14px">
+          تقرير الأربعاء ١٧ ديسمبر<br>
+          الإيراد: 267.000 د.ك<br>
+          كاش 165.000 · فيزا 102.000<br>
+          جلسات ٩ · حضور ٩٠٪<br>
+          أكتر خدمة: مساج استرخائي (٣)<br>
+          عمولات الفريق: 38.190 د.ك
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>بيوصل:</b> كل يوم ١١ بالليل — من غير ما حد يفتح برنامج.</div>
+  </section>
+
+  <footer>
+    <a class="wa" href="https://wa.me/201107975815?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%B1%D9%91%D8%A8%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85%2010%20%D8%A3%D9%8A%D8%A7%D9%85" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9-2.7-1.2-4.4-4-4.5-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.2.1.4.1.6-.1l.9-1c.2-.2.3-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+      عايز أجرّب النظام ١٠ أيام
+    </a>
+    <div class="fine">تجربة ١٠ أيام — مفيش دفع ولا بطاقة.</div>
+  </footer>
+</div>
+
+<script>
+  const tabs=[...document.querySelectorAll('nav button')];
+  const ids={b:'p-b',s:'p-s',p:'p-p',t:'p-t',i:'p-i',r:'p-r'};
+  tabs.forEach(b=>b.addEventListener('click',()=>{
+    tabs.forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+    Object.entries(ids).forEach(([k,id])=>document.getElementById(id).hidden=k!==b.dataset.t);
+  }));
+  const svc=document.getElementById('svc'),disc=document.getElementById('disc');
+  function calc(){
+    const p=parseFloat(svc.value), d=parseFloat(disc.value);
+    const off=p*d/100, total=p-off;
+    document.getElementById('o-price').textContent=p.toFixed(3)+' د.ك';
+    document.getElementById('o-off').textContent=off.toFixed(3)+' د.ك';
+    document.getElementById('o-total').textContent=total.toFixed(3)+' د.ك';
+  }
+  svc.addEventListener('change',calc);disc.addEventListener('change',calc);calc();
+</script>
+</body>
+</html>

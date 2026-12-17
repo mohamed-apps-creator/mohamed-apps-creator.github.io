@@ -1,0 +1,271 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محمد — نظام عيادة</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--ink:#241f1a;--muted:#8b8175;--line:#e6dfd4;--bg:#f6f2ec;--card:#fff;
+    --ok-bg:#e8f1ea;--ok-fg:#2f6b45;--warn-bg:#fdf0dd;--warn-fg:#96601a;
+    --bad-bg:#fbe6e4;--bad-fg:#9b3a30;--info-bg:#e9eef6;--info-fg:#35507a}
+  html,body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+  .mark{font-size:30px;font-weight:700;letter-spacing:-.5px;line-height:1}
+  .bsub{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .pill{font-size:12px;color:#6b6257;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 12px}
+  .banner{background:var(--ink);color:#f6f2ec;border-radius:14px;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .banner b{font-size:15.5px}
+  .banner span{font-size:12.5px;color:#d9d2c7}
+  .banner .cta{background:#f6f2ec;color:#241f1a;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+  nav{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;margin-bottom:14px;-webkit-overflow-scrolling:touch}
+  nav button{flex:0 0 auto;font-family:inherit;font-size:13px;font-weight:600;color:#6b6257;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer}
+  nav button[aria-selected="true"]{background:var(--ink);color:#f6f2ec;border-color:var(--ink)}
+  h1{font-size:21px;font-weight:700;margin-bottom:5px}
+  .sub{font-size:12.5px;color:#6b6257;margin-bottom:16px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:14px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+  .kpi .l{font-size:11.5px;color:var(--muted);margin-bottom:6px}
+  .kpi .v{font-size:20px;font-weight:700;letter-spacing:-.3px}
+  .kpi .v small{font-size:11.5px;font-weight:500;color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:560px}
+  th{font-size:11.5px;color:var(--muted);font-weight:600;text-align:right;padding:11px 14px;background:#fbf8f3;border-bottom:1px solid #efe9df;white-space:nowrap}
+  td{font-size:13px;padding:12px 14px;border-bottom:1px solid #f4efe7;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .chip{display:inline-block;font-size:11px;padding:4px 9px;border-radius:999px;font-weight:600;white-space:nowrap}
+  .ok{background:var(--ok-bg);color:var(--ok-fg)}.warn{background:var(--warn-bg);color:var(--warn-fg)}
+  .bad{background:var(--bad-bg);color:var(--bad-fg)}.info{background:var(--info-bg);color:var(--info-fg)}
+  .num{font-variant-numeric:tabular-nums}
+  .note{margin-top:13px;font-size:12px;color:var(--muted)}.note b{color:#4a423a;font-weight:600}
+  .grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .box h3{font-size:13.5px;margin-bottom:12px}
+  .calc label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}
+  .calc select{width:100%;font-family:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);margin-bottom:12px}
+  .calc .row{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-top:1px dashed #efe9df}
+  .calc .row b{font-size:15px}
+  .bar{height:7px;background:#efe9df;border-radius:999px;overflow:hidden;min-width:90px}
+  .bar i{display:block;height:100%;background:#2f6b45}
+  .msg{font-size:12.5px;line-height:2;color:#4a423a;background:#fbf8f3;border:1px solid var(--line);border-radius:10px;padding:14px}
+  footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .wa{display:inline-flex;align-items:center;gap:9px;background:#1f7a4d;color:#fff;text-decoration:none;font-size:14px;font-weight:700;border-radius:11px;padding:13px 20px}
+  .wa svg{width:19px;height:19px;fill:#fff}
+  .fine{font-size:12px;color:var(--muted)}
+  .panel[hidden]{display:none}
+  @media (max-width:820px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .grid2{grid-template-columns:1fr}
+    .mark{font-size:25px}h1{font-size:18px}
+    .wrap{padding:14px 12px 32px}
+    table{min-width:520px}
+    th,td{padding:10px 10px;font-size:12px}
+    footer{flex-direction:column;align-items:stretch}.wa{justify-content:center}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><div class="mark">محمد</div><div class="bsub">نظام واتساب للعيادة</div></div>
+    <div class="pill">عيادة النخبة الطبية · حولي</div>
+  </header>
+
+  <div class="banner">
+    <div><b>تجربة مجانية ١٠ أيام — بعدها اشتراك شهري</b><br><span>مفيش دفع ولا بطاقة في التجربة.</span></div>
+    <a class="cta" href="#tabs">جرّب الشاشات</a>
+  </div>
+
+  <nav id="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-t="b">حجوزات المرضى</button>
+    <button role="tab" aria-selected="false" data-t="s">الخدمات والأسعار</button>
+    <button role="tab" aria-selected="false" data-t="p">ملف المريض والزيارات</button>
+    <button role="tab" aria-selected="false" data-t="t">الأطباء والعمولات</button>
+    <button role="tab" aria-selected="false" data-t="i">مخزون المستهلكات</button>
+    <button role="tab" aria-selected="false" data-t="r">التقرير اليومي وواتساب</button>
+  </nav>
+
+  <section class="panel" id="p-b" role="tabpanel">
+    <h1>حجوزات المرضى</h1>
+    <p class="sub">الأربعاء ١٧ ديسمبر — تذكير واتساب قبل الميعاد بـ ٢٤ ساعة، والمقدم يثبت الموعد.</p>
+    <div class="kpis">
+    <div class="kpi"><div class="l">حجوزات اليوم</div><div class="v num">١٤</div></div>
+    <div class="kpi"><div class="l">مقدمات محصّلة</div><div class="v num">75.000 <small>د.ك</small></div></div>
+    <div class="kpi"><div class="l">تذكيرات اتقرت</div><div class="v num">١٢</div></div>
+    <div class="kpi"><div class="l">لم يحضر</div><div class="v num">١</div></div>
+    </div>
+    <div class="card scroll"><table>
+      <tr><th>الوقت</th><th>المريض</th><th>الخدمة</th><th>السعر</th><th>الطبيب</th><th>المقدم</th><th>الحالة</th></tr>
+      <tr><td class="num">١٠:٠٠ ص</td><td>عبدالله الرشيدي</td><td>كشف جلدية · ٣٠ د</td><td class="num">20.000</td><td>د. منى الشمري</td><td><span class="chip ok">5.000</span></td><td><span class="chip ok">خلص</span></td></tr>
+      <tr><td class="num">١٠:٣٠ ص</td><td>فاطمة العنزي</td><td>تنظيف بشرة عميق · ٦٠ د</td><td class="num">35.000</td><td>د. هند العلي</td><td><span class="chip ok">10.000</span></td><td><span class="chip ok">خلص</span></td></tr>
+      <tr><td class="num">١١:٠٠ ص</td><td>يوسف المطيري</td><td>تنظيف أسنان · ٥٠ د</td><td class="num">30.000</td><td>د. سامي الحربي</td><td><span class="chip ok">10.000</span></td><td><span class="chip ok">خلص</span></td></tr>
+      <tr><td class="num">١١:٤٥ ص</td><td>نورة السالم</td><td>جلسة ليزر · ٤٥ د</td><td class="num">45.000</td><td>أ. ريم القحطاني</td><td><span class="chip ok">10.000</span></td><td><span class="chip ok">خلص</span></td></tr>
+      <tr><td class="num">١٢:٣٠ م</td><td>خالد الفهد</td><td>متابعة · ٢٠ د</td><td class="num">15.000</td><td>د. منى الشمري</td><td><span class="chip warn">بدون</span></td><td><span class="chip ok">خلص</span></td></tr>
+      <tr><td class="num">١:١٥ م</td><td>سارة الدوسري</td><td>جلسة ليزر · ٤٥ د</td><td class="num">45.000</td><td>أ. ريم القحطاني</td><td><span class="chip ok">10.000</span></td><td><span class="chip info">جاي</span></td></tr>
+      <tr><td class="num">٢:٠٠ م</td><td>منى العتيبي</td><td>بلازما للشعر · ٧٥ د</td><td class="num">55.000</td><td>د. هند العلي</td><td><span class="chip ok">20.000</span></td><td><span class="chip info">جاي</span></td></tr>
+      <tr><td class="num">٢:٤٥ م</td><td>لطيفة الأنصاري</td><td>جلسة ليزر · ٤٥ د</td><td class="num">45.000</td><td>أ. ريم القحطاني</td><td><span class="chip ok">10.000</span></td><td><span class="chip info">جاي</span></td></tr>
+      <tr><td class="num">٣:٣٠ م</td><td>أحمد الكندري</td><td>كشف جلدية · ٣٠ د</td><td class="num">20.000</td><td>د. منى الشمري</td><td><span class="chip warn">بدون</span></td><td><span class="chip bad">لم يحضر</span></td></tr>
+      <tr><td class="num">٤:١٥ م</td><td>دانة العلي</td><td>تنظيف بشرة عميق · ٦٠ د</td><td class="num">35.000</td><td>د. هند العلي</td><td><span class="chip ok">10.000</span></td><td><span class="chip info">في الانتظار</span></td></tr>
+      </table></div>
+    <div class="note"><b>الفراغ اللي بعده:</b> ٣:٣٠ م فضى بسبب الغياب — النظام بعت عرض على الواتساب لـ ٥ مرضى على قائمة الانتظار.</div>
+  </section>
+
+  <section class="panel" id="p-s" role="tabpanel" hidden>
+    <h1>الخدمات والأسعار</h1>
+    <p class="sub">كل خدمة بمدةها وسعرها بالدينار الكويتي — والحاسبة تحت بتحسب الخصم قبل الحجز.</p>
+    <div class="grid2">
+      <div class="card scroll"><table>
+      <tr><th>الخدمة</th><th>المدة</th><th>السعر</th><th>حجوزات الشهر</th></tr>
+      <tr><td>كشف طبي</td><td class="num">٣٠ د</td><td class="num">20.000</td><td class="num">١٢٠</td></tr>
+      <tr><td>تنظيف بشرة عميق</td><td class="num">٦٠ د</td><td class="num">35.000</td><td class="num">٤٦</td></tr>
+      <tr><td>جلسة ليزر</td><td class="num">٤٥ د</td><td class="num">45.000</td><td class="num">٩٨</td></tr>
+      <tr><td>تنظيف أسنان</td><td class="num">٥٠ د</td><td class="num">30.000</td><td class="num">٥٤</td></tr>
+      <tr><td>بلازما للشعر</td><td class="num">٧٥ د</td><td class="num">55.000</td><td class="num">٢٨</td></tr>
+      <tr><td>متابعة</td><td class="num">٢٠ د</td><td class="num">15.000</td><td class="num">٧٢</td></tr>
+      </table></div>
+      <div class="box calc">
+        <h3>حاسبة الخصم</h3>
+        <label>الخدمة</label>
+        <select id="svc">
+          <option value="20.000">كشف طبي · ٣٠ د — 20.000 د.ك</option><option value="35.000">تنظيف بشرة عميق · ٦٠ د — 35.000 د.ك</option><option value="45.000">جلسة ليزر · ٤٥ د — 45.000 د.ك</option><option value="30.000">تنظيف أسنان · ٥٠ د — 30.000 د.ك</option><option value="55.000">بلازما للشعر · ٧٥ د — 55.000 د.ك</option><option value="15.000">متابعة · ٢٠ د — 15.000 د.ك</option>
+        </select>
+        <label>الخصم</label>
+        <select id="disc">
+          <option value="0">بدون خصم</option>
+          <option value="10">١٠٪</option>
+          <option value="15">١٥٪</option>
+          <option value="20">٢٠٪</option>
+        </select>
+        <div class="row"><span>السعر</span><span class="num" id="o-price">20.000 د.ك</span></div>
+        <div class="row"><span>قيمة الخصم</span><span class="num" id="o-off">0.000 د.ك</span></div>
+        <div class="row"><b>الإجمالي</b><b class="num" id="o-total">20.000 د.ك</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-p" role="tabpanel" hidden>
+    <h1>ملف المريض والزيارات</h1>
+    <p class="sub">تاريخ كل مريض في سطر: آخر زيارة، عدد الزيارات، وخطة المتابعة الجاية.</p>
+    <div class="kpis">
+    <div class="kpi"><div class="l">مرضى مسجلين</div><div class="v num">1,240</div></div>
+    <div class="kpi"><div class="l">زيارات متكررة</div><div class="v num">٦٨٪</div></div>
+    <div class="kpi"><div class="l">محتاجين متابعة</div><div class="v num">١٤</div></div>
+    <div class="kpi"><div class="l">متوسط الزيارة</div><div class="v num">32.857 <small>د.ك</small></div></div>
+    </div>
+    <div class="card scroll"><table>
+      <tr><th>المريض</th><th>آخر زيارة</th><th>الزيارات</th><th>الخدمة الأخيرة</th><th>الخطة الجاية</th><th>الحالة</th></tr>
+      <tr><td>عبدالله الرشيدي</td><td>١٢ ديسمبر</td><td class="num">٥</td><td>كشف جلدية</td><td>متابعة بعد أسبوعين</td><td><span class="chip ok">منتظم</span></td></tr>
+      <tr><td>فاطمة العنزي</td><td>٥ ديسمبر</td><td class="num">٣</td><td>تنظيف بشرة</td><td>الجلسة الرابعة ٢٠ ديسمبر</td><td><span class="chip ok">منتظم</span></td></tr>
+      <tr><td>نورة السالم</td><td>١٥ ديسمبر</td><td class="num">٦</td><td>جلسة ليزر</td><td>الجلسة ٥ من ٦</td><td><span class="chip ok">منتظم</span></td></tr>
+      <tr><td>يوسف المطيري</td><td>٢٨ نوفمبر</td><td class="num">٢</td><td>تنظيف أسنان</td><td>أشعة متابعة</td><td><span class="chip warn">محتاج متابعة</span></td></tr>
+      <tr><td>خالد الفهد</td><td>١٠ أكتوبر</td><td class="num">٤</td><td>متابعة</td><td>متأخر عن تحليل السكر</td><td><span class="chip bad">متأخر</span></td></tr>
+      <tr><td>سارة الدوسري</td><td>١ ديسمبر</td><td class="num">١</td><td>جلسة ليزر</td><td>باقة ٦ جلسات</td><td><span class="chip info">جديد</span></td></tr>
+      </table></div>
+    <div class="note"><b>المتابعة أوتوماتيك:</b> أي مريض عدّى عليه ٣٠ يوم من غير زيارة، بيوصله تذكير واتساب بموعد متابعة.</div>
+  </section>
+
+  <section class="panel" id="p-t" role="tabpanel" hidden>
+    <h1>الأطباء والعمولات</h1>
+    <p class="sub">كشوف كل طبيب، عمولته، وتارجت الشهر — بيتحسب أول ما الكشف يتقفل.</p>
+    <div class="kpis">
+    <div class="kpi"><div class="l">كشوف مكتملة اليوم</div><div class="v num">١٤</div></div>
+    <div class="kpi"><div class="l">إيراد الخدمات</div><div class="v num">460.000 <small>د.ك</small></div></div>
+    <div class="kpi"><div class="l">إجمالي العمولات</div><div class="v num">71.350 <small>د.ك</small></div></div>
+    <div class="kpi"><div class="l">متوسط الكشف</div><div class="v num">32.857 <small>د.ك</small></div></div>
+    </div>
+    <div class="card scroll"><table>
+      <tr><th>الطبيب</th><th>كشوف اليوم</th><th>إيراد اليوم</th><th>العمولة</th><th>مستحقات اليوم</th><th>تارجت الشهر</th></tr>
+      <tr><td>د. منى الشمري</td><td class="num">٤</td><td class="num">75.000</td><td class="num">٢٠٪</td><td class="num">15.000</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bar"><i style="width:78%"></i></div><span class="num">78٪</span></div></td></tr>
+      <tr><td>د. سامي الحربي</td><td class="num">٣</td><td class="num">80.000</td><td class="num">٢٠٪</td><td class="num">16.000</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bar"><i style="width:65%"></i></div><span class="num">65٪</span></div></td></tr>
+      <tr><td>د. هند العلي</td><td class="num">٣</td><td class="num">125.000</td><td class="num">١٥٪</td><td class="num">18.750</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bar"><i style="width:52%"></i></div><span class="num">52٪</span></div></td></tr>
+      <tr><td>أ. ريم القحطاني</td><td class="num">٤</td><td class="num">180.000</td><td class="num">١٢٪</td><td class="num">21.600</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bar"><i style="width:81%"></i></div><span class="num">81٪</span></div></td></tr>
+      </table></div>
+    <div class="note"><b>المجموع:</b> 75.000 + 80.000 + 125.000 + 180.000 = 460.000 د.ك · العمولات 71.350 د.ك.</div>
+  </section>
+
+  <section class="panel" id="p-i" role="tabpanel" hidden>
+    <h1>مخزون المستهلكات</h1>
+    <p class="sub">كل كشف بيتقفل، المستهلك بيتخصم لوحده، وتنبيه قبل ما يخلص.</p>
+    <div class="kpis">
+    <div class="kpi"><div class="l">أصناف تحت الحد</div><div class="v num">٢</div></div>
+    <div class="kpi"><div class="l">أصناف خلصت</div><div class="v num">١</div></div>
+    <div class="kpi"><div class="l">قيمة المخزون</div><div class="v num">860.000 <small>د.ك</small></div></div>
+    <div class="kpi"><div class="l">حركات اليوم</div><div class="v num">٥٦</div></div>
+    </div>
+    <div class="card scroll"><table>
+      <tr><th>الصنف</th><th>الرصيد</th><th>الحد الأدنى</th><th>الحالة</th><th>آخر خصم</th></tr>
+      <tr><td>قفازات فحص (علبة)</td><td class="num">١٢</td><td class="num">٢٥</td><td><span class="chip warn">قرب يخلص</span></td><td>كشف ٣١٢ · ١٢:١٠ م</td></tr>
+      <tr><td>محلول تعقيم (لتر)</td><td class="num">٤</td><td class="num">١٠</td><td><span class="chip warn">قرب يخلص</span></td><td>كشف ٣١٠ · ١١:٢٥ ص</td></tr>
+      <tr><td>رأس ليزر</td><td class="num">٠</td><td class="num">٥</td><td><span class="chip bad">خلص</span></td><td>جلسة ٣٠٨ · ١١:٤٥ ص</td></tr>
+      <tr><td>كمامات طبية</td><td class="num">٤٨</td><td class="num">٢٠</td><td><span class="chip ok">طبيعي</span></td><td>كشف ٣٠٥ · ١٠:٣٠ ص</td></tr>
+      <tr><td>شاش طبي</td><td class="num">٣٦</td><td class="num">١٥</td><td><span class="chip ok">طبيعي</span></td><td>كشف ٣٠٢ · ٩:٥٠ ص</td></tr>
+      </table></div>
+    <div class="note"><b>تنبيه:</b> رأس الليزر خلص — النظام وقف حجز الجلسات الجديدة لحد ما يتوفر.</div>
+  </section>
+
+  <section class="panel" id="p-r" role="tabpanel" hidden>
+    <h1>التقرير اليومي وواتساب</h1>
+    <p class="sub">رسالة واحدة على واتساب المدير آخر اليوم: الإيراد، الكاش، الكي نت، وأكتر خدمة اتطلبت.</p>
+    <div class="kpis">
+    <div class="kpi"><div class="l">إيراد اليوم</div><div class="v num">460.000 <small>د.ك</small></div></div>
+    <div class="kpi"><div class="l">كاش</div><div class="v num">280.000 <small>د.ك</small></div></div>
+    <div class="kpi"><div class="l">كي نت / فيزا</div><div class="v num">180.000 <small>د.ك</small></div></div>
+    <div class="kpi"><div class="l">كشوف · حضور</div><div class="v num">١٤ · ٨٦٪</div></div>
+    </div>
+    <div class="grid2">
+      <div class="card scroll"><table>
+      <tr><th>أكتر خدمة اتطلبت</th><th>كشوف</th><th>قيمتها</th></tr>
+      <tr><td>جلسة ليزر · ٤٥ د</td><td class="num">٤</td><td class="num">180.000</td></tr>
+      <tr><td>كشف طبي · ٣٠ د</td><td class="num">٤</td><td class="num">80.000</td></tr>
+      <tr><td>تنظيف بشرة عميق · ٦٠ د</td><td class="num">٢</td><td class="num">70.000</td></tr>
+      <tr><td>تنظيف أسنان · ٥٠ د</td><td class="num">٢</td><td class="num">60.000</td></tr>
+      <tr><td>بلازما للشعر · ٧٥ د</td><td class="num">١</td><td class="num">55.000</td></tr>
+      <tr><td>متابعة · ٢٠ د</td><td class="num">١</td><td class="num">15.000</td></tr>
+      </table></div>
+      <div class="box">
+        <h3>الرسالة اللي بتوصل على واتساب</h3>
+        <div class="msg">
+          تقرير الأربعاء ١٧ ديسمبر<br>
+          الإيراد: 460.000 د.ك<br>
+          كاش 280.000 · كي نت 180.000<br>
+          كشوف ١٤ · حضور ٨٦٪<br>
+          أكتر خدمة: جلسة ليزر (٤)<br>
+          عمولات الأطباء: 71.350 د.ك
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>بيوصل:</b> كل يوم ١١ بالليل — من غير ما حد يفتح برنامج.</div>
+  </section>
+
+  <footer>
+    <a class="wa" href="https://wa.me/201107975815?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%B1%D9%91%D8%A8%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85%2010%20%D8%A3%D9%8A%D8%A7%D9%85" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9-2.7-1.2-4.4-4-4.5-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.2.1.4.1.6-.1l.9-1c.2-.2.3-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+      عايز أجرّب النظام ١٠ أيام
+    </a>
+    <div class="fine">تجربة ١٠ أيام — مفيش دفع ولا بطاقة.</div>
+  </footer>
+</div>
+
+<script>
+  const tabs=[...document.querySelectorAll('nav button')];
+  tabs.forEach(b=>b.addEventListener('click',()=>{
+    tabs.forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+    document.querySelectorAll('.panel').forEach(p=>p.hidden = p.id !== 'p-'+b.dataset.t);
+    window.scrollTo({top:document.getElementById('tabs').offsetTop-10,behavior:'smooth'});
+  }));
+  const svc=document.getElementById('svc'),disc=document.getElementById('disc');
+  function fmt(n){return n.toFixed(3)}
+  function calc(){
+    if(!svc) return;
+    const p=parseFloat(svc.value), d=parseFloat(disc.value||'0');
+    const off=p*d/100;
+    document.getElementById('o-price').textContent=fmt(p)+' د.ك';
+    document.getElementById('o-off').textContent=fmt(off)+' د.ك';
+    document.getElementById('o-total').textContent=fmt(p-off)+' د.ك';
+  }
+  if(svc){svc.addEventListener('change',calc);disc.addEventListener('change',calc);calc();}
+</script>
+</body>
+</html>

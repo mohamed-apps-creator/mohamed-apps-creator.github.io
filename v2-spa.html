@@ -77,6 +77,14 @@
             </button>
         </div>
     </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3">
+        <form onsubmit="doSearch(event)" class="flex items-center gap-2">
+            <div class="relative flex-1 max-w-md">
+                <input id="search-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="ابحث برقم تليفون العميل — مثال 01001234567" class="w-full bg-emeraldSpa-950/50 border border-emeraldSpa-600/50 text-white placeholder-emerald-200/60 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold outline-none focus:border-goldSpa-400">
+            </div>
+            <button type="submit" class="bg-goldSpa-500/25 hover:bg-goldSpa-500/40 border border-goldSpa-400/50 text-goldSpa-200 font-extrabold text-xs px-3.5 py-2.5 rounded-xl transition cursor-pointer">بحث</button>
+        </form>
+    </div>
 </header>
 <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-4">
     <div class="bg-gradient-to-l from-emeraldSpa-800 to-emeraldSpa-700 text-white rounded-xl sm:rounded-2xl px-3 sm:px-6 py-2 sm:py-3.5 shadow-md border border-goldSpa-500/40 flex items-center justify-between gap-2 sm:gap-3">
@@ -96,6 +104,7 @@
     </div>
 </div>
 <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5 flex-1">
+    <section id="search-panel" class="hidden bg-white rounded-2xl shadow-sm border border-goldSpa-300 overflow-hidden"></section>
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="ملخص سريع">
         <div class="bg-white rounded-2xl p-3 sm:p-6 shadow-sm border border-[#e7e2d8] hover:border-goldSpa-300 transition flex items-start justify-between gap-2">
             <div class="space-y-1">
@@ -142,8 +151,10 @@
     <nav class="flex overflow-x-auto gap-2 bg-white/80 p-2 rounded-2xl border border-[#e7e2d8] shadow-sm" style="scroll-padding-inline:10px;" role="tablist">
         <button type="button" data-tab="book" onclick="switchTab('book')" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer tab-active border"><span class="inline-flex text-current"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg></span><span>حجز موعد</span></button>
         <button type="button" data-tab="services" onclick="switchTab('services')" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer tab-inactive border"><span class="inline-flex text-current"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-11M12 10c0-3.3 2.2-6 5.5-6 0 3.6-2.2 6-5.5 6zM12 14c0-2.6-1.9-4.6-4.6-4.6 0 2.9 1.9 4.6 4.6 4.6z"></path></svg></span><span>الخدمات والأسعار</span></button>
+        <button type="button" data-tab="subs" onclick="switchTab('subs')" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer tab-inactive border"><span class="inline-flex text-current"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2 8.5A2.5 2.5 0 014.5 6h15A2.5 2.5 0 0122 8.5v7a2.5 2.5 0 01-2.5 2.5h-15A2.5 2.5 0 012 15.5v-7zM2 10.5h20"></path></svg></span><span>الاشتراكات</span></button>
         <button type="button" data-tab="team" onclick="switchTab('team')" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer tab-inactive border"><span class="inline-flex text-current"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m5-2.13a4 4 0 100-8 4 4 0 000 8z"></path></svg></span><span>فريق الأخصائيين</span></button>
         <button type="button" data-tab="reviews" onclick="switchTab('reviews')" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer tab-inactive border"><span class="inline-flex text-current"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.05 3.7l1.9 3.85 4.25.62-3.08 3 .73 4.23-3.8-2-3.8 2 .73-4.23-3.08-3 4.25-.62 1.9-3.85z"></path></svg></span><span>آراء العملاء</span></button>
+        <button type="button" data-tab="inventory" onclick="switchTab('inventory')" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer tab-inactive border"><span class="inline-flex text-current"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg></span><span>المخزون</span></button>
         <button type="button" data-tab="contact" onclick="switchTab('contact')" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer tab-inactive border"><span class="inline-flex text-current"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.66 16.66L13.41 20.9a2 2 0 01-2.83 0l-4.24-4.24a8 8 0 1111.32 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg></span><span>التواصل والمواعيد</span></button>
     </nav>
     <section id="tab-book" class="tab-panel fade-in space-y-4">
@@ -265,6 +276,63 @@
         <div class="bg-white rounded-2xl shadow-sm border border-[#e7e2d8] p-5">
             <h3 class="text-sm font-extrabold text-emeraldSpa-800 mb-3">الباكدجات</h3>
             <div class="grid sm:grid-cols-3 gap-3" id="pkg-grid"></div>
+        </div>
+    </section>
+
+    <section id="tab-subs" class="tab-panel fade-in space-y-4 hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-[#e7e2d8] overflow-hidden">
+            <div class="px-5 py-4 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-l from-goldSpa-50/60 to-white">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-emeraldSpa-800 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-goldSpa-500"></span>اشتراكات العملاء</h2>
+                    <p class="text-xs text-stone-500 mt-0.5">كل عميل وجنبه «متبقي كذا من كذا جلسة» ورصيده. «سحب جلسة» بيسجّل التاريخ وموظف الاستقبال والمدلك.</p>
+                </div>
+                <button type="button" onclick="clientForm()" class="self-start bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer shadow-sm">+ اشتراك جديد</button>
+            </div>
+            <div class="p-4 sm:p-5 grid sm:grid-cols-2 gap-3" id="subs-grid"></div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-[#e7e2d8] overflow-hidden">
+            <div class="px-5 py-4 border-b border-stone-100 bg-gradient-to-l from-goldSpa-50/60 to-white">
+                <h2 class="text-base sm:text-lg font-extrabold text-emeraldSpa-800 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-goldSpa-500"></span>سجل سحب الجلسات</h2>
+                <p class="text-xs text-stone-500 mt-0.5">كل سحب بيتسجل بالتاريخ وموظف الاستقبال والمدلك اللي اختاره العميل.</p>
+            </div>
+            <div id="pulls-cards" class="sm:hidden p-3 space-y-2"></div>
+            <div class="hidden sm:block overflow-x-auto">
+                <table class="w-full text-sm text-right">
+                    <thead class="bg-creamSpa text-stone-600 text-xs font-extrabold border-b border-[#e7e2d8]">
+                        <tr><th class="px-4 py-3.5">التاريخ</th><th class="px-4 py-3.5">العميل</th><th class="px-4 py-3.5">موظف الاستقبال</th><th class="px-4 py-3.5">المدلك</th><th class="px-4 py-3.5">المتبقي بعد السحب</th><th class="px-4 py-3.5">إجراء</th></tr>
+                    </thead>
+                    <tbody id="pulls-rows"></tbody>
+                </table>
+            </div>
+            <div id="pulls-empty" class="p-8 text-center"><p class="text-sm font-bold text-stone-500">مفيش سحب جلسات لسه.</p><p class="text-xs text-stone-400 mt-1">اضغط «سحب جلسة» على أي عميل.</p></div>
+        </div>
+    </section>
+
+    <section id="tab-inventory" class="tab-panel fade-in space-y-4 hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-[#e7e2d8] overflow-hidden">
+            <div class="px-5 py-4 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-l from-goldSpa-50/60 to-white">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-emeraldSpa-800 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-goldSpa-500"></span>مخزون المنتجات</h2>
+                    <p class="text-xs text-stone-500 mt-0.5">كل شركة تضيف منتجاتها: الاسم، السعر، الكمية، والحد الأدنى. اللي وصل للحد الأدنى بيتعلّم بالأحمر.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="hidden sm:block text-left">
+                        <p class="text-[10px] font-bold text-stone-400">قيمة المخزون</p>
+                        <p class="text-sm font-black text-emeraldSpa-800" id="inv-value">٠ ج</p>
+                    </div>
+                    <button type="button" onclick="productForm(null)" class="bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer shadow-sm">+ إضافة منتج</button>
+                </div>
+            </div>
+            <div id="inv-cards" class="sm:hidden p-3 space-y-2"></div>
+            <div class="hidden sm:block overflow-x-auto">
+                <table class="w-full text-sm text-right">
+                    <thead class="bg-creamSpa text-stone-600 text-xs font-extrabold border-b border-[#e7e2d8]">
+                        <tr><th class="px-4 py-3.5">المنتج</th><th class="px-4 py-3.5">السعر</th><th class="px-4 py-3.5">الكمية</th><th class="px-4 py-3.5">الحد الأدنى</th><th class="px-4 py-3.5">الحالة</th><th class="px-4 py-3.5">إجراءات</th></tr>
+                    </thead>
+                    <tbody id="inv-rows"></tbody>
+                </table>
+            </div>
+            <div id="inv-empty" class="p-8 text-center"><p class="text-sm font-bold text-stone-500">مفيش منتجات لسه.</p><p class="text-xs text-stone-400 mt-1">اضغط «إضافة منتج».</p></div>
         </div>
     </section>
 
@@ -870,7 +938,7 @@
     var text = document.getElementById('rv-text').value.trim();
     if (text.length < 5) { toast('اكتب رأيك في سطرين على الأقل'); return; }
     var today = new Date();
-    reviews.unshift({ name: name, rating: rvRating, text: text, svc: 'زيارة للمعهد', date: fmtNum(today.getDate()) + ' ' + ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][today.getMonth()] + ' ' + fmtNum(today.getFullYear()) });
+    reviews.unshift({ name: name, rating: rvRating, text: text, svc: 'زيارة للمعهد', date: fmtNum(today.getDate()) + ' ' + ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][today.getMonth()] + ' ' + arD(today.getFullYear()) });
     document.getElementById('rv-name').value = '';
     document.getElementById('rv-text').value = '';
     rvRating = 5;
@@ -957,13 +1025,14 @@
     toast(c === 'EGP' ? 'الأسعار بالجنيه المصري' : 'الأسعار بالدولار (للخليج)');
   }
   window.setCurrency = setCurrency;
+  window.__sk = { staff: staff, services: services, fmtNum: fmtNum, arD: arD, money: money, dayLabel: dayLabel, toast: toast, modal: modal, closeModal: closeModal, esc: esc, card: function(){return card;}, switchTab: switchTab };
 
   /* ---------- init ---------- */
   (function init() {
     var d = new Date();
     var wd = WD[d.getDay()];
     var months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-    document.getElementById('hdr-date').textContent = wd + '، ' + fmtNum(d.getDate()) + ' ' + months[d.getMonth()] + ' ' + fmtNum(d.getFullYear());
+    document.getElementById('hdr-date').textContent = wd + '، ' + fmtNum(d.getDate()) + ' ' + months[d.getMonth()] + ' ' + arD(d.getFullYear());
     document.getElementById('wa-banner').setAttribute('href', 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent('مساء الخير، عايز أعرف تفاصيل معهد سكينة'));
     document.getElementById('ct-phone').textContent = PHONE_DISPLAY;
     fillServiceSelect(); fillStaffSelect();
@@ -973,9 +1042,531 @@
     document.getElementById('bk-service').addEventListener('change', onServiceChange);
     document.getElementById('bk-staff').addEventListener('change', function () { sel.staffId = this.value; renderSummary(); });
     var h = (location.hash || '').replace('#','');
-    if (h) switchTab(h);
+    if (h && document.getElementById('tab-' + h)) switchTab(h);
   })();
 })();
+</script>
+<script>
+/* ===== إضافات: الاشتراكات، بحث الرقم، المخزون — مع حفظ في localStorage ===== */
+(function () {
+  'use strict';
+  var SK = window.__sk;
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  var KEY = 'sakina_spa_v1';
+  var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var BRANCHES = ['التجمع الخامس', 'المهندسين', 'المعادي'];
+  var RECEPTION = ['هدى عبد المنعم', 'سلمى فتحي', 'أحمد رجب'];
+
+  function arD(s) { return String(s).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function fmtNum(n) { return SK.fmtNum(n); }
+  function esc(s) { return SK.esc(s); }
+  function toast(m) { SK.toast(m); }
+  function therapistName(id) {
+    var out = 'أي أخصائي';
+    SK.staff.forEach(function (s) { if (s.id === id) out = s.name; });
+    return out;
+  }
+  function fmtDate(iso) {
+    var p = String(iso || '').split('-');
+    if (p.length !== 3) return iso || '';
+    return fmtNum(parseInt(p[2], 10)) + ' ' + MONTHS[parseInt(p[1], 10) - 1] + ' ' + arD(p[0]);
+  }
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function digits(raw) {
+    return String(raw || '').replace(/[٠-٩]/g, function (c) { return String(AR.indexOf(c)); }).replace(/[^0-9]/g, '');
+  }
+
+  var clients = [
+    { id: 'c1', name: 'نورا حسن', phone: '01001234567', plan: 'باكدج ١٠ جلسات', total: 10, used: 3, balance: 2450, sessionEGP: 350 },
+    { id: 'c2', name: 'محمود عبد الله', phone: '01112345678', plan: 'باكدج ٦ جلسات', total: 6, used: 5, balance: 400, sessionEGP: 400 },
+    { id: 'c3', name: 'ريم فؤاد', phone: '01223456789', plan: 'باكدج ٨ جلسات', total: 8, used: 2, balance: 3100, sessionEGP: 440 },
+    { id: 'c4', name: 'هدى شعبان', phone: '01555667788', plan: 'باكدج ١٢ جلسة', total: 12, used: 11, balance: 350, sessionEGP: 320 },
+    { id: 'c5', name: 'عمر الجندي', phone: '01098765432', plan: 'باكدج ٤ جلسات', total: 4, used: 4, balance: 0, sessionEGP: 380 },
+    { id: 'c6', name: 'سلمى منير', phone: '01122334455', plan: 'باكدج ١٠ جلسات', total: 10, used: 1, balance: 3600, sessionEGP: 400 }
+  ];
+
+  var visits = [
+    { id: 'v1', clientId: 'c1', date: '2026-12-14', branch: 'التجمع الخامس', therapistId: 'sara', receptionist: 'هدى عبد المنعم' },
+    { id: 'v2', clientId: 'c1', date: '2026-12-07', branch: 'التجمع الخامس', therapistId: 'sara', receptionist: 'سلمى فتحي' },
+    { id: 'v3', clientId: 'c1', date: '2026-11-29', branch: 'المهندسين', therapistId: 'karim', receptionist: 'أحمد رجب' },
+    { id: 'v4', clientId: 'c2', date: '2026-12-15', branch: 'المهندسين', therapistId: 'amr', receptionist: 'هدى عبد المنعم' },
+    { id: 'v5', clientId: 'c2', date: '2026-12-10', branch: 'المهندسين', therapistId: 'amr', receptionist: 'هدى عبد المنعم' },
+    { id: 'v6', clientId: 'c2', date: '2026-12-03', branch: 'المعادي', therapistId: 'mona', receptionist: 'سلمى فتحي' },
+    { id: 'v7', clientId: 'c3', date: '2026-12-16', branch: 'التجمع الخامس', therapistId: 'noha', receptionist: 'أحمد رجب' },
+    { id: 'v8', clientId: 'c3', date: '2026-12-09', branch: 'التجمع الخامس', therapistId: 'hadeer', receptionist: 'سلمى فتحي' },
+    { id: 'v9', clientId: 'c4', date: '2026-12-13', branch: 'المعادي', therapistId: 'mona', receptionist: 'هدى عبد المنعم' },
+    { id: 'v10', clientId: 'c4', date: '2026-12-05', branch: 'المعادي', therapistId: 'sara', receptionist: 'أحمد رجب' },
+    { id: 'v11', clientId: 'c5', date: '2026-11-30', branch: 'المهندسين', therapistId: 'karim', receptionist: 'سلمى فتحي' },
+    { id: 'v12', clientId: 'c6', date: '2026-12-11', branch: 'التجمع الخامس', therapistId: 'hadeer', receptionist: 'هدى عبد المنعم' }
+  ];
+
+  var pulls = [
+    { id: 'p1', clientId: 'c1', date: '2026-12-14', receptionist: 'هدى عبد المنعم', therapistId: 'sara', remainingAfter: 7, visitId: 'v1' },
+    { id: 'p2', clientId: 'c3', date: '2026-12-16', receptionist: 'أحمد رجب', therapistId: 'noha', remainingAfter: 6, visitId: 'v7' }
+  ];
+
+  var products = [
+    { id: 'pr1', name: 'زيت مساج لافندر ١ لتر', price: 320, qty: 6, min: 3 },
+    { id: 'pr2', name: 'صابون بلدي مغربي', price: 85, qty: 2, min: 5 },
+    { id: 'pr3', name: 'ملاءات جلسة (١٠٠ حبة)', price: 450, qty: 12, min: 4 },
+    { id: 'pr4', name: 'طين مغربي', price: 140, qty: 1, min: 3 },
+    { id: 'pr5', name: 'شامبو ما بعد الحمام', price: 95, qty: 20, min: 6 }
+  ];
+
+  var seq = 100;
+  function nid(p) { return p + (++seq); }
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ clients: clients, visits: visits, pulls: pulls, products: products, seq: seq }));
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d && d.clients && d.clients.length) {
+        clients = d.clients; visits = d.visits || visits; pulls = d.pulls || pulls; products = d.products || products;
+        seq = d.seq || seq;
+      }
+    } catch (e) {}
+  }
+
+  function remaining(c) { return Math.max(0, c.total - c.used); }
+  function clientById(id) { for (var i = 0; i < clients.length; i++) if (clients[i].id === id) return clients[i]; return null; }
+  function visitsOf(id) { return visits.filter(function (v) { return v.clientId === id; }); }
+  function findClient(raw) {
+    var d = digits(raw);
+    if (d.length < 6) return null;
+    for (var i = 0; i < clients.length; i++) {
+      var p = digits(clients[i].phone);
+      if (p === d || p.slice(-9) === d.slice(-9)) return clients[i];
+    }
+    return null;
+  }
+
+  /* ---------- البحث برقم التليفون ---------- */
+  function stat(label, value, cls) {
+    return '<div class="bg-creamSpa border border-[#e7e2d8] rounded-xl px-3 py-2.5">' +
+      '<p class="text-[10px] font-bold text-stone-500">' + label + '</p>' +
+      '<p class="text-sm font-black ' + (cls || 'text-emeraldSpa-800') + ' mt-0.5">' + value + '</p></div>';
+  }
+
+  function renderSearch(c, raw) {
+    var panel = document.getElementById('search-panel');
+    panel.classList.remove('hidden');
+    if (!c) {
+      panel.innerHTML = '<div class="px-5 py-4 flex items-start justify-between gap-3 bg-gradient-to-l from-rose-50 to-white">' +
+        '<div><h2 class="text-base font-extrabold text-rose-700">مفيش عميل بالرقم ده</h2>' +
+        '<p class="text-xs text-stone-500 mt-0.5">الرقم اللي بحثت بيه: <span dir="ltr" class="font-bold">' + esc(digits(raw)) + '</span> — مش مسجل عندنا.</p></div>' +
+        '<button type="button" onclick="closeSearch()" class="text-stone-400 hover:text-stone-700 text-xl leading-none px-1 cursor-pointer">×</button></div>' +
+        '<div class="p-4"><p class="text-xs font-bold text-stone-500 mb-2">أرقام للتجربة:</p><div class="flex flex-wrap gap-2">' +
+        clients.slice(0, 4).map(function (x) { return '<button type="button" onclick="quickSearch(\'' + x.phone + '\')" class="text-[11px] font-extrabold text-emeraldSpa-800 bg-emeraldSpa-50 hover:bg-emeraldSpa-100 px-2.5 py-1.5 rounded-lg cursor-pointer" dir="ltr">' + x.phone + '</button>'; }).join('') +
+        '</div></div>';
+      return;
+    }
+    var vs = visitsOf(c.id);
+    var rem = remaining(c);
+    var branchCount = {}, therapistDates = {};
+    vs.forEach(function (v) {
+      branchCount[v.branch] = (branchCount[v.branch] || 0) + 1;
+      if (!therapistDates[v.therapistId]) therapistDates[v.therapistId] = [];
+      therapistDates[v.therapistId].push(v.date);
+    });
+    var branchRows = BRANCHES.map(function (b) {
+      var n = branchCount[b] || 0;
+      var pct = vs.length ? Math.round(n / vs.length * 100) : 0;
+      return '<div class="space-y-1"><div class="flex items-center justify-between text-[11px] font-bold"><span class="text-stone-600">' + esc(b) + '</span><span class="text-emeraldSpa-800">' + fmtNum(n) + ' زيارة</span></div>' +
+        '<div class="h-1.5 bg-stone-100 rounded-full overflow-hidden"><div class="h-full bg-emeraldSpa-700 rounded-full" style="width:' + pct + '%"></div></div></div>';
+    }).join('');
+    var therapistRows = Object.keys(therapistDates).map(function (tid) {
+      return '<div class="flex items-start justify-between gap-2 border-b border-stone-100 last:border-0 py-2">' +
+        '<span class="text-xs font-extrabold text-emeraldSpa-800">' + esc(therapistName(tid)) + '</span>' +
+        '<span class="text-[10px] font-bold text-stone-500 text-left">' + therapistDates[tid].map(fmtDate).join(' · ') + '</span></div>';
+    }).join('') || '<p class="text-xs font-bold text-stone-400">مفيش زيارات مسجلة.</p>';
+    var visitRows = vs.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).map(function (v) {
+      return '<div class="flex items-center justify-between gap-2 border-b border-stone-100 last:border-0 py-2">' +
+        '<div><p class="text-xs font-extrabold text-stone-700">' + fmtDate(v.date) + '</p>' +
+        '<p class="text-[10px] font-bold text-stone-400">' + esc(v.branch) + ' · ' + esc(therapistName(v.therapistId)) + '</p></div>' +
+        '<span class="text-[10px] font-bold text-stone-400">' + esc(v.receptionist) + '</span></div>';
+    }).join('') || '<p class="text-xs font-bold text-stone-400">مفيش زيارات.</p>';
+    panel.innerHTML =
+      '<div class="px-4 sm:px-5 py-4 border-b border-[#e7e2d8] bg-gradient-to-l from-goldSpa-50/70 to-white flex items-start justify-between gap-3">' +
+        '<div class="min-w-0"><div class="flex items-center gap-2 flex-wrap">' +
+          '<h2 class="text-base sm:text-lg font-extrabold text-emeraldSpa-800">' + esc(c.name) + '</h2>' +
+          '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ' + (rem > 0 ? 'text-emeraldSpa-700 bg-emeraldSpa-50' : 'text-rose-700 bg-rose-50') + '">' + (rem > 0 ? 'عنده اشتراك' : 'مفيش جلسات متبقية') + '</span>' +
+        '</div>' +
+        '<p class="text-xs font-bold text-stone-500 mt-1" dir="ltr">' + esc(c.phone) + '</p></div>' +
+        '<button type="button" onclick="closeSearch()" class="text-stone-400 hover:text-stone-700 text-xl leading-none px-1 cursor-pointer">×</button>' +
+      '</div>' +
+      '<div class="p-4 sm:p-5 space-y-4">' +
+        '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">' +
+          stat('الاشتراك', esc(c.plan)) +
+          stat('متبقي', fmtNum(rem) + ' من ' + fmtNum(c.total) + ' جلسة', rem > 0 ? 'text-emeraldSpa-800' : 'text-rose-600') +
+          stat('الرصيد', fmtNum(c.balance) + ' ج', 'text-goldSpa-600') +
+          stat('عدد الزيارات', fmtNum(vs.length)) +
+        '</div>' +
+        (rem > 0
+          ? '<div class="flex flex-col sm:flex-row gap-2"><button type="button" onclick="openSubs(\'' + c.id + '\')" class="flex-1 bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer">افتح تاب الاشتراكات واسحب جلسة</button>' +
+            '<button type="button" onclick="closeSearch()" class="bg-creamSpa hover:bg-stone-100 text-stone-700 border border-[#e7e2d8] font-bold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer">إغلاق</button></div>'
+          : '<div class="flex flex-col sm:flex-row gap-2"><button type="button" onclick="renewModal(\'' + c.id + '\')" class="flex-1 bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer">تجديد الاشتراك</button>' +
+            '<button type="button" onclick="closeSearch()" class="bg-creamSpa hover:bg-stone-100 text-stone-700 border border-[#e7e2d8] font-bold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer">إغلاق</button></div>') +
+        '<div class="grid sm:grid-cols-2 gap-3">' +
+          '<div class="border border-[#e7e2d8] rounded-xl p-3.5"><p class="text-[11px] font-extrabold text-stone-500 mb-2">الزيارات بالتواريخ</p>' + visitRows + '</div>' +
+          '<div class="space-y-3"><div class="border border-[#e7e2d8] rounded-xl p-3.5"><p class="text-[11px] font-extrabold text-stone-500 mb-2">المدلكين اللي عملوا له</p>' + therapistRows + '</div>' +
+          '<div class="border border-[#e7e2d8] rounded-xl p-3.5"><p class="text-[11px] font-extrabold text-stone-500 mb-2">الفروع</p><div class="space-y-2">' + branchRows + '</div></div></div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function doSearch(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var raw = document.getElementById('search-phone').value;
+    if (digits(raw).length < 6) { toast('اكتب رقم تليفون كامل'); return; }
+    var c = findClient(raw);
+    renderSearch(c, raw);
+    document.getElementById('search-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  window.doSearch = doSearch;
+  function quickSearch(phone) {
+    document.getElementById('search-phone').value = phone;
+    renderSearch(findClient(phone), phone);
+  }
+  window.quickSearch = quickSearch;
+  function closeSearch() { document.getElementById('search-panel').classList.add('hidden'); document.getElementById('search-panel').innerHTML = ''; }
+  window.closeSearch = closeSearch;
+
+  function openSubs(id) {
+    SK.switchTab('subs');
+    renderSubs();
+    var el = document.querySelector('#subs-grid [data-client="' + id + '"]');
+    if (el) {
+      el.classList.add('ring-2', 'ring-goldSpa-400');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function () { el.classList.remove('ring-2', 'ring-goldSpa-400'); }, 3500);
+    }
+  }
+  window.openSubs = openSubs;
+
+  /* ---------- الاشتراكات ---------- */
+  function renderSubs() {
+    var g = document.getElementById('subs-grid');
+    g.innerHTML = clients.map(function (c) {
+      var rem = remaining(c), pct = c.total ? Math.round(rem / c.total * 100) : 0;
+      var low = rem === 0;
+      return '<div data-client="' + c.id + '" class="border border-[#e7e2d8] rounded-2xl p-4 space-y-2.5 transition hover:border-goldSpa-300">' +
+        '<div class="flex items-start justify-between gap-2">' +
+          '<div class="min-w-0"><h3 class="font-extrabold text-emeraldSpa-800 text-sm">' + esc(c.name) + '</h3>' +
+          '<p class="text-[11px] font-bold text-stone-400" dir="ltr">' + esc(c.phone) + '</p></div>' +
+          '<span class="text-[10px] font-extrabold text-stone-500 bg-creamSpa px-2 py-0.5 rounded-full shrink-0">' + esc(c.plan) + '</span>' +
+        '</div>' +
+        '<div class="flex items-end justify-between gap-2"><p class="text-xs font-bold text-stone-600">متبقي <span class="text-base font-black ' + (low ? 'text-rose-600' : 'text-emeraldSpa-800') + '">' + fmtNum(rem) + '</span> من ' + fmtNum(c.total) + ' جلسة</p>' +
+        '<p class="text-[11px] font-bold text-stone-500">رصيد <span class="font-black text-goldSpa-600">' + fmtNum(c.balance) + ' ج</span></p></div>' +
+        '<div class="h-2 bg-stone-100 rounded-full overflow-hidden"><div class="h-full rounded-full ' + (low ? 'bg-rose-500' : 'bg-emeraldSpa-700') + '" style="width:' + pct + '%"></div></div>' +
+        '<div class="flex items-center gap-1.5 pt-0.5">' +
+          (low
+            ? '<button type="button" data-renew="' + c.id + '" class="flex-1 bg-goldSpa-500 hover:bg-goldSpa-600 text-white font-bold text-[11px] px-2 py-2 rounded-lg transition cursor-pointer">تجديد الاشتراك</button>'
+            : '<button type="button" data-pull="' + c.id + '" class="flex-1 bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-bold text-[11px] px-2 py-2 rounded-lg transition cursor-pointer">سحب جلسة</button>') +
+          '<button type="button" data-search="' + c.id + '" class="bg-white hover:bg-creamSpa text-stone-600 border border-[#e7e2d8] font-bold text-[11px] px-2.5 py-2 rounded-lg transition cursor-pointer">ملفه</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    g.querySelectorAll('[data-pull]').forEach(function (b) { b.addEventListener('click', function () { pullModal(b.getAttribute('data-pull')); }); });
+    g.querySelectorAll('[data-renew]').forEach(function (b) { b.addEventListener('click', function () { renewModal(b.getAttribute('data-renew')); }); });
+    g.querySelectorAll('[data-search]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var c = clientById(b.getAttribute('data-search'));
+        document.getElementById('search-phone').value = c.phone;
+        renderSearch(c, c.phone);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+    renderPulls();
+  }
+
+  function pullModal(id) {
+    var c = clientById(id);
+    if (!c) return;
+    if (remaining(c) <= 0) { renewModal(id); return; }
+    var body =
+      '<div class="bg-creamSpa border border-[#e7e2d8] rounded-xl p-3 text-xs font-bold text-stone-600">' + esc(c.name) + ' — متبقي <span class="text-emeraldSpa-800">' + fmtNum(remaining(c)) + ' من ' + fmtNum(c.total) + '</span> جلسة · رصيد ' + fmtNum(c.balance) + ' ج</div>' +
+      '<div class="mh-row">' +
+        '<div><label class="mh-lbl" for="pl-therapist">المدلك</label><select id="pl-therapist" class="mh-in"><option value="">اختار المدلك</option>' +
+          SK.staff.map(function (s) { return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join('') + '</select></div>' +
+        '<div><label class="mh-lbl" for="pl-reception">موظف الاستقبال</label><select id="pl-reception" class="mh-in"><option value="">اختار الموظف</option>' +
+          RECEPTION.map(function (r) { return '<option value="' + esc(r) + '">' + esc(r) + '</option>'; }).join('') + '</select></div>' +
+      '</div>' +
+      '<div class="mh-row">' +
+        '<div><label class="mh-lbl" for="pl-branch">الفرع</label><select id="pl-branch" class="mh-in">' +
+          BRANCHES.map(function (b) { return '<option value="' + esc(b) + '">' + esc(b) + '</option>'; }).join('') + '</select></div>' +
+        '<div><label class="mh-lbl" for="pl-date">التاريخ</label><input id="pl-date" class="mh-in" type="date" value="' + todayISO() + '"></div>' +
+      '</div>' +
+      '<div><label class="mh-lbl" for="pl-note">ملاحظة (اختياري)</label><input id="pl-note" class="mh-in" type="text" placeholder="مثال: جلسة علاجي ٦٠ دقيقة"></div>';
+    var m = SK.modal('سحب جلسة', 'السحب بيتسجل في سجل الاشتراكات بالتاريخ والموظف والمدلك.', body,
+      '<button type="button" id="pl-ok" class="flex-1 bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">تأكيد السحب</button>' +
+      '<button type="button" data-x="1" class="flex-1 bg-creamSpa hover:bg-stone-100 text-stone-700 border border-[#e7e2d8] font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">إلغاء</button>');
+    m.card.querySelector('#pl-ok').addEventListener('click', function () {
+      var th = m.card.querySelector('#pl-therapist').value;
+      var rec = m.card.querySelector('#pl-reception').value;
+      var br = m.card.querySelector('#pl-branch').value;
+      var dt = m.card.querySelector('#pl-date').value || todayISO();
+      var note = m.card.querySelector('#pl-note').value.trim();
+      if (!th) { toast('اختار المدلك'); return; }
+      if (!rec) { toast('اختار موظف الاستقبال'); return; }
+      c.used = Math.min(c.total, c.used + 1);
+      c.balance = Math.max(0, c.balance - (c.sessionEGP || 0));
+      var v = { id: nid('v'), clientId: c.id, date: dt, branch: br, therapistId: th, receptionist: rec };
+      visits.push(v);
+      pulls.unshift({ id: nid('p'), clientId: c.id, date: dt, receptionist: rec, therapistId: th, remainingAfter: remaining(c), visitId: v.id, note: note });
+      save();
+      SK.closeModal(); renderSubs(); toast('اتسحبت جلسة — متبقي ' + fmtNum(remaining(c)) + ' من ' + fmtNum(c.total));
+    });
+  }
+  window.pullModal = pullModal;
+
+  function renewModal(id) {
+    var c = clientById(id);
+    if (!c) return;
+    var body =
+      '<div class="bg-creamSpa border border-[#e7e2d8] rounded-xl p-3 text-xs font-bold text-stone-600">' + esc(c.name) + ' — خلص الاشتراك (' + fmtNum(c.used) + ' من ' + fmtNum(c.total) + ').</div>' +
+      '<div class="mh-row">' +
+        '<div><label class="mh-lbl" for="rn-sessions">عدد الجلسات المضافة</label><input id="rn-sessions" class="mh-in" type="number" inputmode="numeric" value="8"></div>' +
+        '<div><label class="mh-lbl" for="rn-paid">المبلغ المدفوع (ج)</label><input id="rn-paid" class="mh-in" type="number" inputmode="decimal" value="2800"></div>' +
+      '</div>';
+    var m = SK.modal('تجديد الاشتراك', 'الجلسات الجديدة بتتضاف على الاشتراك الحالي.', body,
+      '<button type="button" id="rn-ok" class="flex-1 bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">تجديد</button>' +
+      '<button type="button" data-x="1" class="flex-1 bg-creamSpa hover:bg-stone-100 text-stone-700 border border-[#e7e2d8] font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">إلغاء</button>');
+    m.card.querySelector('#rn-ok').addEventListener('click', function () {
+      var n = parseInt(m.card.querySelector('#rn-sessions').value, 10) || 0;
+      var paid = parseFloat(m.card.querySelector('#rn-paid').value) || 0;
+      if (n < 1) { toast('عدد الجلسات لازم يكون ١ على الأقل'); return; }
+      c.total += n;
+      c.balance += paid;
+      if (paid > 0 && n > 0) c.sessionEGP = Math.round(paid / n);
+      save(); SK.closeModal(); renderSubs();
+      toast('اتجدد الاشتراك — ' + fmtNum(remaining(c)) + ' جلسة متبقية');
+    });
+  }
+  window.renewModal = renewModal;
+
+  function renderPulls() {
+    var tb = document.getElementById('pulls-rows');
+    var empty = document.getElementById('pulls-empty');
+    tb.innerHTML = pulls.map(function (p) {
+      var c = clientById(p.clientId);
+      return '<tr class="border-b border-stone-100 last:border-0 hover:bg-creamSpa/60">' +
+        '<td class="px-4 py-3 text-xs font-bold text-stone-600">' + fmtDate(p.date) + '</td>' +
+        '<td class="px-4 py-3"><p class="font-extrabold text-emeraldSpa-800 text-xs">' + esc(c ? c.name : '—') + '</p><p class="text-[10px] text-stone-400" dir="ltr">' + esc(c ? c.phone : '') + '</p></td>' +
+        '<td class="px-4 py-3 text-xs font-bold text-stone-600">' + esc(p.receptionist) + '</td>' +
+        '<td class="px-4 py-3 text-xs font-bold text-stone-600">' + esc(therapistName(p.therapistId)) + '</td>' +
+        '<td class="px-4 py-3 text-xs font-black text-emeraldSpa-800">' + fmtNum(p.remainingAfter) + ' جلسة</td>' +
+        '<td class="px-4 py-3"><button type="button" data-delpull="' + p.id + '" class="text-[11px] font-extrabold text-stone-500 bg-stone-100 hover:bg-stone-200 px-2 py-1 rounded-lg cursor-pointer">تراجع</button></td>' +
+      '</tr>';
+    }).join('');
+    empty.style.display = pulls.length ? 'none' : '';
+    var pc = document.getElementById('pulls-cards');
+    if (pc) {
+      pc.innerHTML = pulls.map(function (p) {
+        var c = clientById(p.clientId);
+        return '<div class="border border-[#e7e2d8] rounded-xl p-3 space-y-1.5">' +
+          '<div class="flex items-start justify-between gap-2"><div><p class="text-xs font-extrabold text-emeraldSpa-800">' + esc(c ? c.name : '—') + '</p>' +
+          '<p class="text-[10px] font-bold text-stone-400" dir="ltr">' + esc(c ? c.phone : '') + '</p></div>' +
+          '<span class="text-[10px] font-extrabold text-stone-500 bg-creamSpa px-2 py-0.5 rounded-full whitespace-nowrap">' + fmtDate(p.date) + '</span></div>' +
+          '<p class="text-[11px] font-bold text-stone-600">المدلك: <span class="text-emeraldSpa-800">' + esc(therapistName(p.therapistId)) + '</span></p>' +
+          '<p class="text-[11px] font-bold text-stone-600">الاستقبال: <span class="text-stone-700">' + esc(p.receptionist) + '</span></p>' +
+          '<div class="flex items-center justify-between pt-1"><span class="text-[11px] font-black text-emeraldSpa-800">متبقي ' + fmtNum(p.remainingAfter) + ' جلسة</span>' +
+          '<button type="button" data-delpull2="' + p.id + '" class="text-[11px] font-extrabold text-stone-500 bg-stone-100 hover:bg-stone-200 px-2 py-1 rounded-lg cursor-pointer">تراجع</button></div>' +
+        '</div>';
+      }).join('');
+      pc.querySelectorAll('[data-delpull2]').forEach(function (b) {
+        b.addEventListener('click', function () { undoPull(b.getAttribute('data-delpull2')); });
+      });
+    }
+    tb.querySelectorAll('[data-delpull]').forEach(function (b) {
+      b.addEventListener('click', function () { undoPull(b.getAttribute('data-delpull')); });
+    });
+  }
+  function undoPull(id) {
+    var p = null;
+    pulls.forEach(function (x) { if (x.id === id) p = x; });
+    if (!p) return;
+    var c = clientById(p.clientId);
+    var m = SK.modal('تراجع عن سحب جلسة', 'الجلسة بترجع للعميل تاني.', '<p class="text-sm font-semibold text-stone-600">ترجّع الجلسة لـ ' + esc(c ? c.name : '') + ' وتحذف السطر من السجل؟</p>',
+      '<button type="button" id="up-ok" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">تراجع</button>' +
+      '<button type="button" data-x="1" class="flex-1 bg-creamSpa hover:bg-stone-100 text-stone-700 border border-[#e7e2d8] font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">إلغاء</button>');
+    m.card.querySelector('#up-ok').addEventListener('click', function () {
+      if (c) { c.used = Math.max(0, c.used - 1); c.balance += (c.sessionEGP || 0); }
+      visits = visits.filter(function (v) { return v.id !== p.visitId; });
+      pulls = pulls.filter(function (x) { return x.id !== id; });
+      save(); SK.closeModal(); renderSubs(); toast('اتلغى السحب ورجعت الجلسة');
+    });
+  }
+
+  /* ---------- عميل / اشتراك جديد ---------- */
+  function clientForm() {
+    var body =
+      '<div><label class="mh-lbl" for="cf-name">اسم العميل</label><input id="cf-name" class="mh-in" type="text" placeholder="مثال: سارة إبراهيم"></div>' +
+      '<div><label class="mh-lbl" for="cf-phone">رقم التليفون</label><input id="cf-phone" class="mh-in" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div>' +
+      '<div class="mh-row">' +
+        '<div><label class="mh-lbl" for="cf-plan">اسم الباكدج</label><input id="cf-plan" class="mh-in" type="text" value="باكدج ٨ جلسات"></div>' +
+        '<div><label class="mh-lbl" for="cf-sessions">عدد الجلسات</label><input id="cf-sessions" class="mh-in" type="number" inputmode="numeric" value="8"></div>' +
+      '</div>' +
+      '<div><label class="mh-lbl" for="cf-paid">المبلغ المدفوع (ج)</label><input id="cf-paid" class="mh-in" type="number" inputmode="decimal" value="2800"></div>';
+    var m = SK.modal('اشتراك جديد', 'العميل بيتسجل برقم تليفونه ويقدر يبحث بيه من الهيدر.', body,
+      '<button type="button" id="cf-ok" class="flex-1 bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">حفظ</button>' +
+      '<button type="button" data-x="1" class="flex-1 bg-creamSpa hover:bg-stone-100 text-stone-700 border border-[#e7e2d8] font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">إلغاء</button>');
+    m.card.querySelector('#cf-ok').addEventListener('click', function () {
+      var name = m.card.querySelector('#cf-name').value.trim();
+      var phone = digits(m.card.querySelector('#cf-phone').value);
+      var plan = m.card.querySelector('#cf-plan').value.trim() || 'باكدج جلسات';
+      var n = parseInt(m.card.querySelector('#cf-sessions').value, 10) || 0;
+      var paid = parseFloat(m.card.querySelector('#cf-paid').value) || 0;
+      if (name.length < 3) { toast('اكتب اسم العميل'); return; }
+      if (phone.length < 10) { toast('رقم التليفون ناقص'); return; }
+      if (findClient(phone)) { toast('الرقم ده مسجل لعميل تاني'); return; }
+      if (n < 1) { toast('عدد الجلسات لازم ١ على الأقل'); return; }
+      clients.push({ id: nid('c'), name: name, phone: phone, plan: plan, total: n, used: 0, balance: paid, sessionEGP: paid > 0 ? Math.round(paid / n) : 0 });
+      save(); SK.closeModal(); renderSubs(); toast('اتضاف الاشتراك — ' + fmtNum(n) + ' جلسة');
+    });
+  }
+  window.clientForm = clientForm;
+
+  /* ---------- المخزون ---------- */
+  function invValue() {
+    var v = 0;
+    products.forEach(function (p) { v += p.price * p.qty; });
+    return v;
+  }
+  function renderInventory() {
+    var tb = document.getElementById('inv-rows');
+    var empty = document.getElementById('inv-empty');
+    tb.innerHTML = products.map(function (p) {
+      var low = p.qty <= p.min && p.qty > 0;
+      var out = p.qty === 0;
+      var badge = out ? 'text-rose-700 bg-rose-50' : low ? 'text-amber-700 bg-amber-50' : 'text-emeraldSpa-700 bg-emeraldSpa-50';
+      var label = out ? 'خلص' : low ? 'عند الحد الأدنى' : 'متوفر';
+      return '<tr class="border-b border-stone-100 last:border-0 hover:bg-creamSpa/60">' +
+        '<td class="px-4 py-3 font-extrabold text-emeraldSpa-800 text-xs">' + esc(p.name) + '</td>' +
+        '<td class="px-4 py-3 text-xs font-black text-stone-700 whitespace-nowrap">' + fmtNum(p.price) + ' ج</td>' +
+        '<td class="px-4 py-3 text-xs font-black ' + (out ? 'text-rose-600' : 'text-stone-700') + '">' + fmtNum(p.qty) + '</td>' +
+        '<td class="px-4 py-3 text-xs font-bold text-stone-500">' + fmtNum(p.min) + '</td>' +
+        '<td class="px-4 py-3"><span class="text-[11px] font-extrabold px-2 py-1 rounded-lg whitespace-nowrap ' + badge + '">' + label + '</span></td>' +
+        '<td class="px-4 py-3 whitespace-nowrap">' +
+          '<button type="button" data-plus="' + p.id + '" class="text-[11px] font-extrabold text-emeraldSpa-800 bg-emeraldSpa-50 hover:bg-emeraldSpa-100 px-2 py-1 rounded-lg cursor-pointer">+١</button> ' +
+          '<button type="button" data-minus="' + p.id + '" class="text-[11px] font-extrabold text-stone-600 bg-stone-100 hover:bg-stone-200 px-2 py-1 rounded-lg cursor-pointer">-١</button> ' +
+          '<button type="button" data-editp="' + p.id + '" class="text-[11px] font-extrabold text-stone-600 bg-white border border-[#e7e2d8] px-2 py-1 rounded-lg cursor-pointer">تعديل</button> ' +
+          '<button type="button" data-rmp="' + p.id + '" class="text-[11px] font-extrabold text-rose-700 bg-rose-50 hover:bg-rose-100 px-2 py-1 rounded-lg cursor-pointer">حذف</button>' +
+        '</td>' +
+      '</tr>';
+    }).join('');
+    empty.style.display = products.length ? 'none' : '';
+    var ic = document.getElementById('inv-cards');
+    if (ic) {
+      ic.innerHTML = products.map(function (p) {
+        var low = p.qty <= p.min && p.qty > 0, out = p.qty === 0;
+        var badge = out ? 'text-rose-700 bg-rose-50' : low ? 'text-amber-700 bg-amber-50' : 'text-emeraldSpa-700 bg-emeraldSpa-50';
+        var label = out ? 'خلص' : low ? 'حد أدنى' : 'متوفر';
+        return '<div class="border border-[#e7e2d8] rounded-xl p-3 space-y-2">' +
+          '<div class="flex items-start justify-between gap-2"><p class="text-xs font-extrabold text-emeraldSpa-800">' + esc(p.name) + '</p>' +
+          '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap ' + badge + '">' + label + '</span></div>' +
+          '<div class="flex items-center gap-2 flex-wrap text-[10px] font-bold text-stone-500">' +
+            '<span class="bg-creamSpa px-2 py-0.5 rounded-full">السعر ' + fmtNum(p.price) + ' ج</span>' +
+            '<span class="bg-creamSpa px-2 py-0.5 rounded-full">الكمية ' + fmtNum(p.qty) + '</span>' +
+            '<span class="bg-creamSpa px-2 py-0.5 rounded-full">الحد الأدنى ' + fmtNum(p.min) + '</span></div>' +
+          '<div class="flex items-center gap-1.5 pt-0.5">' +
+            '<button type="button" data-plus2="' + p.id + '" class="flex-1 bg-emeraldSpa-50 text-emeraldSpa-800 font-extrabold text-[11px] px-2 py-1.5 rounded-lg cursor-pointer">+١</button>' +
+            '<button type="button" data-minus2="' + p.id + '" class="flex-1 bg-stone-100 text-stone-600 font-extrabold text-[11px] px-2 py-1.5 rounded-lg cursor-pointer">-١</button>' +
+            '<button type="button" data-editp2="' + p.id + '" class="flex-1 bg-white border border-[#e7e2d8] text-stone-600 font-extrabold text-[11px] px-2 py-1.5 rounded-lg cursor-pointer">تعديل</button>' +
+            '<button type="button" data-rmp2="' + p.id + '" class="flex-1 bg-rose-50 text-rose-700 font-extrabold text-[11px] px-2 py-1.5 rounded-lg cursor-pointer">حذف</button>' +
+          '</div></div>';
+      }).join('');
+      ic.querySelectorAll('[data-plus2]').forEach(function (b) { b.addEventListener('click', function () { adjustQty(b.getAttribute('data-plus2'), 1); }); });
+      ic.querySelectorAll('[data-minus2]').forEach(function (b) { b.addEventListener('click', function () { adjustQty(b.getAttribute('data-minus2'), -1); }); });
+      ic.querySelectorAll('[data-editp2]').forEach(function (b) { b.addEventListener('click', function () { productForm(b.getAttribute('data-editp2')); }); });
+      ic.querySelectorAll('[data-rmp2]').forEach(function (b) { b.addEventListener('click', function () { removeProduct(b.getAttribute('data-rmp2')); }); });
+    }
+    document.getElementById('inv-value').textContent = fmtNum(invValue()) + ' ج';
+    tb.querySelectorAll('[data-plus]').forEach(function (b) { b.addEventListener('click', function () { adjustQty(b.getAttribute('data-plus'), 1); }); });
+    tb.querySelectorAll('[data-minus]').forEach(function (b) { b.addEventListener('click', function () { adjustQty(b.getAttribute('data-minus'), -1); }); });
+    tb.querySelectorAll('[data-editp]').forEach(function (b) { b.addEventListener('click', function () { productForm(b.getAttribute('data-editp')); }); });
+    tb.querySelectorAll('[data-rmp]').forEach(function (b) { b.addEventListener('click', function () { removeProduct(b.getAttribute('data-rmp')); }); });
+  }
+  function prodById(id) { for (var i = 0; i < products.length; i++) if (products[i].id === id) return products[i]; return null; }
+  function adjustQty(id, d) {
+    var p = prodById(id);
+    if (!p) return;
+    p.qty = Math.max(0, p.qty + d);
+    save(); renderInventory();
+    toast(p.name + ': الكمية ' + fmtNum(p.qty));
+  }
+  window.adjustQty = adjustQty;
+
+  function productForm(id) {
+    var p = id ? prodById(id) : null;
+    var body =
+      '<div><label class="mh-lbl" for="pf-name">اسم المنتج</label><input id="pf-name" class="mh-in" type="text" value="' + esc(p ? p.name : '') + '" placeholder="مثال: زيت مساج روزماري"></div>' +
+      '<div class="mh-row">' +
+        '<div><label class="mh-lbl" for="pf-price">السعر (ج)</label><input id="pf-price" class="mh-in" type="number" inputmode="decimal" value="' + (p ? p.price : '') + '" placeholder="0"></div>' +
+        '<div><label class="mh-lbl" for="pf-qty">الكمية</label><input id="pf-qty" class="mh-in" type="number" inputmode="numeric" value="' + (p ? p.qty : '') + '" placeholder="0"></div>' +
+      '</div>' +
+      '<div><label class="mh-lbl" for="pf-min">الحد الأدنى للتنبيه</label><input id="pf-min" class="mh-in" type="number" inputmode="numeric" value="' + (p ? p.min : '3') + '"></div>';
+    var m = SK.modal(p ? 'تعديل منتج' : 'إضافة منتج', 'المنتج بيتحفظ في المتصفح ويفضل بعد إعادة التحميل.', body,
+      '<button type="button" id="pf-ok" class="flex-1 bg-emeraldSpa-800 hover:bg-emeraldSpa-900 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">حفظ</button>' +
+      '<button type="button" data-x="1" class="flex-1 bg-creamSpa hover:bg-stone-100 text-stone-700 border border-[#e7e2d8] font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">إلغاء</button>');
+    m.card.querySelector('#pf-ok').addEventListener('click', function () {
+      var name = m.card.querySelector('#pf-name').value.trim();
+      var price = parseFloat(m.card.querySelector('#pf-price').value) || 0;
+      var qty = parseInt(m.card.querySelector('#pf-qty').value, 10);
+      var min = parseInt(m.card.querySelector('#pf-min').value, 10);
+      if (name.length < 2) { toast('اكتب اسم المنتج'); return; }
+      if (price <= 0) { toast('السعر لازم يكون أكبر من صفر'); return; }
+      if (isNaN(qty) || qty < 0) { toast('الكمية لازم تكون رقم'); return; }
+      if (isNaN(min) || min < 0) { toast('الحد الأدنى لازم يكون رقم'); return; }
+      if (p) { p.name = name; p.price = price; p.qty = qty; p.min = min; }
+      else { products.push({ id: nid('pr'), name: name, price: price, qty: qty, min: min }); }
+      save(); SK.closeModal(); renderInventory(); toast(p ? 'اتعدل المنتج' : 'اتضاف المنتج');
+    });
+  }
+  window.productForm = productForm;
+
+  function removeProduct(id) {
+    var p = prodById(id);
+    if (!p) return;
+    var m = SK.modal('حذف منتج', 'المنتج هيتشال من المخزون.', '<p class="text-sm font-semibold text-stone-600">تحذف «' + esc(p.name) + '»؟</p>',
+      '<button type="button" id="pf-del" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">حذف</button>' +
+      '<button type="button" data-x="1" class="flex-1 bg-creamSpa hover:bg-stone-100 text-stone-700 border border-[#e7e2d8] font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">إلغاء</button>');
+    m.card.querySelector('#pf-del').addEventListener('click', function () {
+      products = products.filter(function (x) { return x.id !== id; });
+      save(); SK.closeModal(); renderInventory(); toast('اتحذف المنتج');
+    });
+  }
+  window.removeProduct = removeProduct;
+
+  load();
+  renderSubs();
+  renderInventory();
+
+  (function deepLink() {
+    var h = (location.hash || '').replace('#', '');
+    var m;
+    if ((m = h.match(/^search=(.+)$/))) {
+      var ph = decodeURIComponent(m[1]);
+      document.getElementById('search-phone').value = ph;
+      renderSearch(findClient(ph), ph);
+    } else if ((m = h.match(/^pull=(.+)$/))) {
+      openSubs(m[1]);
+      setTimeout(function () { pullModal(m[1]); }, 250);
+    } else if (h === 'product-new') {
+      SK.switchTab('inventory');
+      setTimeout(function () { productForm(null); }, 250);
+    }
+  })();
+})();
+
 </script>
 </body>
 </html>

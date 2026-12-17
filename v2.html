@@ -74,22 +74,22 @@
                 </button>
             </div>
         </div>
-    </header><div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-        <div class="bg-gradient-to-l from-emeraldSpa-800 to-emeraldSpa-700 text-white rounded-2xl px-4 sm:px-6 py-3.5 shadow-md border border-goldSpa-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-goldSpa-500/20 border border-goldSpa-400/50 flex items-center justify-center shrink-0">
+    </header><div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-4">
+        <div class="bg-gradient-to-l from-emeraldSpa-800 to-emeraldSpa-700 text-white rounded-xl sm:rounded-2xl px-3 sm:px-6 py-2 sm:py-3.5 shadow-md border border-goldSpa-500/40 flex items-center justify-between gap-2 sm:gap-3">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <div class="hidden sm:flex w-9 h-9 rounded-xl bg-goldSpa-500/20 border border-goldSpa-400/50 items-center justify-center shrink-0">
                     <svg class="w-5 h-5 text-goldSpa-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                 </div>
-                <div>
-                    <p class="font-extrabold text-sm sm:text-base">تجربة ١٠ أيام مجاناً — بعدها اشتراك شهري</p>
-                    <p class="text-[11px] sm:text-xs text-emerald-100/80">مفيش دفع ولا بطاقة في التجربة.</p>
+                <div class="min-w-0">
+                    <p class="font-extrabold text-[11px] sm:text-base truncate">تجربة ١٠ أيام مجاناً — بعدها اشتراك شهري</p>
+                    <p class="hidden sm:block text-xs text-emerald-100/80">مفيش دفع ولا بطاقة في التجربة.</p>
                 </div>
             </div>
-            <a href="https://wa.me/201107975815?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%B1%D9%91%D8%A8%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85%2010%20%D8%A3%D9%8A%D8%A7%D9%85" target="_blank" rel="noopener" class="self-start sm:self-auto bg-[#1f7a4d] hover:bg-[#186040] text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-2">
+            <a href="https://wa.me/201107975815?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%B1%D9%91%D8%A8%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85%2010%20%D8%A3%D9%8A%D8%A7%D9%85" target="_blank" rel="noopener" class="shrink-0 bg-[#1f7a4d] hover:bg-[#186040] text-white font-extrabold text-[10px] sm:text-sm px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded-lg sm:rounded-xl shadow-md transition flex items-center gap-1.5">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9-2.7-1.2-4.4-4-4.5-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.2.1.4.1.6-.1l.9-1c.2-.2.3-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
-                <span>عايز أجرّب النظام ١٠ أيام</span>
+                <span class="hidden sm:inline">عايز أجرّب النظام ١٠ أيام</span><span class="sm:hidden">جرّب ١٠ أيام</span>
             </a>
         </div>
     </div>
@@ -137,7 +137,7 @@
             </div>
         </section>
 
-        <nav class="flex overflow-x-auto gap-2 bg-white/80 p-2 rounded-2xl border border-[#e7e2d8] shadow-sm" role="tablist">
+        <nav class="flex overflow-x-auto gap-2 bg-white/80 p-2 rounded-2xl border border-[#e7e2d8] shadow-sm" style="scroll-padding-inline:10px;" role="tablist">
             <button type="button" data-tab="bookings" onclick="switchTab('bookings')" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer tab-active border">
                 <span>📅</span><span>جدول الحجوزات</span>
             </button>
@@ -298,7 +298,7 @@
                 <div>
                     <label class="text-[11px] font-bold text-stone-500 block mb-1.5">اختر الخدمة للمعاينة:</label>
                     <select id="calc-service" onchange="calcDiscount()" class="w-full sm:w-[30rem] bg-creamSpa border border-[#e7e2d8] rounded-xl px-4 py-2.5 text-sm font-bold text-stone-800 focus:outline-none focus:border-goldSpa-400 cursor-pointer">
-                        <option value="500">مساج استرخائي باللافندر — ٥٠٠ د.ك</option><option value="700">مساج علاجي للعضلات — ٧٠٠ د.ك</option><option value="850">تنظيف بشرة عميق (هيدرافيشل) — ٨٥٠ د.ك</option><option value="950">حمام مغربي ملكي — ٩٥٠ د.ك</option><option value="1400">باقة سبا ملكية كاملة — ١٬٤٠٠ د.ك</option>
+                        <option value="500">مساج استرخائي باللافندر</option><option value="700">مساج علاجي للعضلات</option><option value="850">تنظيف بشرة عميق (هيدرافيشل)</option><option value="950">حمام مغربي ملكي</option><option value="1400">باقة سبا ملكية كاملة</option>
                     </select>
                 </div>
                 <div>
@@ -652,6 +652,8 @@ function switchTab(name){
     b.classList.toggle('tab-inactive', !on);
     b.classList.toggle('border', on);
   });
+  const act = document.querySelector('.tab-active');
+  if(act && act.scrollIntoView) act.scrollIntoView({block:'nearest', inline:'center'});
   window.scrollTo({top:0, behavior:'smooth'});
 }
 let curPct = 20;
